@@ -1,0 +1,1293 @@
+<title>The Lab School Website</title>
+<meta name="claude:search" content="A school website with home, about, academics, admissions, life, careers and contact pages. Visitors read about the school and send admission queries or job applications through forms backed by a Google Sheet. Plum and gold design with real school photos.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and trustworthy: a school welcoming families
+   IDEA the school's own tree-of-hands logo: deep plum trunk, golden banner, many coloured hands = many learners
+   PICTURE real TLS photos, plus a stepped "mastery pathway" from Pre-Level-I to A Levels with an 80% gate between each step
+   COLOUR white ground, plum #5b1648 leads in full-width fields, gold #ebbd27 supports, hand colours (coral, green, sky) only as small marks
+   TYPE Lexend display + Nunito Sans text
+   LAYOUT laptop: photo hero full-bleed with plum title panel; phone: panel then photo, sections stacked */
+:root{color-scheme:light;--bg:#ffffff;--ink:#23141f;--mute:#66535f;--line:#eadde5;--plum:#8a2377;--plumdeep:#5a1347;--plumhead:#5a1347;--plumtint:#fdf0f8;--gold:#ebbd27;--goldtint:#fff8e6;--goldink:#7a5200;--coral:#ea3f37;--green:#6da148;--sky:#5472b7;--card:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lexend,"Nunito Sans",sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin-bottom:.35em}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+h1,h2,h3{color:var(--plumhead)}
+h4{font-size:17px;font-weight:600}
+p{margin:.55em 0}
+a{color:var(--plum)}
+img{display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;max-width:40em;color:var(--mute)}
+.proto{background:var(--gold);color:#5a1347;font-size:14px;text-align:center;padding:7px 16px;padding-top:calc(7px + env(safe-area-inset-top,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.proto b{font-weight:700}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.hdr{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.logo span.chip{background:#fff;border-radius:10px;padding:3px 6px;display:block}
+.logo img{height:50px;width:auto}
+.logo b{font:700 17px/1.1 Lexend,sans-serif;display:block}
+.logo small{font-size:12.5px;color:var(--mute);display:block}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap;align-items:center;white-space:nowrap}
+nav.main a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 9px;border-radius:8px}
+@media(max-width:1240px) and (min-width:1061px){nav.main a{font-size:14px;padding:7px 7px}}
+nav.main a:hover{background:var(--plumtint)}
+nav.main a.on{color:var(--plum);background:var(--plumtint)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px Lexend,sans-serif;text-decoration:none;padding:13px 20px;border-radius:999px;border:2px solid transparent;cursor:pointer;line-height:1.1}
+.btn.gold{background:var(--gold);color:#5a1347}
+.btn.gold:hover{background:#f2cc55}
+.btn.plum{background:var(--plum);color:var(--bg)}
+.btn.line{border-color:currentColor;color:inherit;background:transparent}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+nav.main a.cta{background:var(--plum);color:var(--bg);margin-left:6px;padding:9px 16px;border-radius:999px}
+.menu{display:none;margin-left:auto;background:none;border:2px solid var(--line);border-radius:10px;color:var(--ink);font:600 15px Lexend,sans-serif;padding:9px 14px;cursor:pointer}
+@media(max-width:1060px){.menu{display:block}nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px max(4vw,16px) 16px}nav.main.open{display:flex}nav.main a{padding:12px}nav.main a.cta{margin:6px 0 0;text-align:center}}
+/* pages */
+.page[hidden]{display:none!important}
+.pagehead{background:linear-gradient(120deg,#fdeef8 0%,#fff7e3 100%);color:var(--ink);position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+.pagehead h1{color:var(--plumhead)}
+:root .pagehead .lead{color:var(--mute)}
+.pagehead h1{max-width:18em}
+.pagehead .crumb{display:inline-block;font:600 13px/1.2 Lexend,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--plumhead);background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hands{position:absolute;right:max(4vw,16px);bottom:-30px;width:min(340px,40vw);opacity:.9;pointer-events:none}
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:linear-gradient(150deg,#fdeef8 0%,#fff7e3 100%);color:var(--ink)}
+.hero h1{color:var(--plumhead)}
+.hero .txt{padding:clamp(32px,5vw,72px) clamp(20px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero .who{font-weight:700;color:var(--plum);font-size:16px}
+.hero h1{font-size:clamp(26px,2.7vw,38px);line-height:1.15}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.hero .btns .line{color:var(--plum)}
+.hero figure{margin:0;position:relative;min-height:420px}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:14px;background:rgba(90,26,77,.85);color:#fff;font-size:13.5px;padding:6px 10px;border-radius:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--gold);color:#5a1347}
+.facts div{padding:18px max(2vw,16px);border-right:1px solid rgba(0,0,0,.12)}
+.facts b{font:700 22px/1.1 Lexend,sans-serif;display:block}
+.facts span{font-size:15px}
+/* cards & grids */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.card p{font-size:16px}
+.reason .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+.reason .ic svg{width:28px;height:28px}
+.tint{background:var(--plumtint)}
+.goldband{background:var(--goldtint)}
+.plumband{background:linear-gradient(120deg,#fdeef8 0%,#fff7e3 100%);color:var(--ink)}
+.plumband h2{color:var(--plumhead)}
+.plumband .lead{color:var(--mute)}
+.plumband a{color:var(--plum)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/10;background:var(--plumtint)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.ph{border:2px dashed var(--gold);background:var(--goldtint);color:var(--goldink);border-radius:16px;display:grid;place-items:center;text-align:center;padding:18px;font-size:15px;font-weight:600}
+.ph small{display:block;font-weight:400;font-size:14px;margin-top:4px;color:var(--mute)}
+.tag{display:inline-block;background:var(--gold);color:#5a1347;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;vertical-align:2px;margin-left:6px}
+/* pathway */
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:330px;margin-top:26px;position:relative}
+.step{border-radius:14px 14px 4px 4px;color:#fff;padding:12px 12px;display:flex;flex-direction:column;justify-content:flex-start;position:relative}
+.step b{font:700 17px/1.15 Lexend,sans-serif;display:block}
+.step span{font-size:14px;opacity:.92}
+.step i{position:absolute;top:-30px;right:-18px;z-index:2;font:700 13px Lexend,sans-serif;font-style:normal;background:var(--gold);color:#5a1347;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.pathnote{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-top:12px}
+/* compare table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px Lexend,sans-serif}
+.cmp th:last-child,.cmp td:last-child{background:var(--plumtint)}
+.cmp td:first-child{color:var(--mute)}
+.ages td,.ages th{text-align:center;white-space:nowrap}
+.ages th:first-child,.ages td:first-child{text-align:left}
+/* lists */
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;margin:20px 0 0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--bg);display:grid;place-items:center;font:700 19px Lexend,sans-serif}
+.steps p,.steps ul{margin:.3em 0 0;font-size:16px}
+.ticks{list-style:none;padding:0;margin:.6em 0}
+.ticks li{padding-left:28px;position:relative;margin-bottom:7px}
+.ticks li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pills span{background:var(--plumtint);color:var(--plum);font-weight:600;font-size:15px;padding:6px 12px;border-radius:999px}
+.day{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 22px;margin-top:12px}
+.day div{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.day .t{font:600 16px Lexend,sans-serif;color:var(--plum);white-space:nowrap}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;font:600 17px Lexend,sans-serif}
+details p{font-size:16px}
+.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fac .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.fac .card .photo,.fac .card .ph{border-radius:0;aspect-ratio:16/10;border-width:0 0 2px 0}
+.fac .card .body{padding:16px 20px 20px}
+.person{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
+.person .ph{width:84px;height:84px;border-radius:50%;padding:4px;font-size:12px}
+.person .av{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.person .role{font-size:15px;color:var(--plum);font-weight:600;margin:.2em 0}
+.founder{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.founder img{border-radius:20px;width:100%;aspect-ratio:1;object-fit:cover}
+.quoteph{border-left:5px solid var(--gold);padding:14px 20px;background:var(--goldtint);border-radius:0 14px 14px 0;color:var(--goldink);font-weight:600}
+/* forms */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:15px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--sky) 40%,transparent);border-color:var(--sky)}
+textarea{min-height:120px;resize:vertical}
+fieldset{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+fieldset[hidden]{display:none!important}
+legend{font:600 16px Lexend,sans-serif;padding:0 6px;color:var(--plum)}
+.radio{display:flex;gap:16px;align-items:center;font-size:16px}
+.radio input{width:auto}
+.sent{grid-column:1/-1;background:color-mix(in srgb,var(--green) 14%,var(--bg));border:1px solid var(--green);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.contactgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start}
+.info dl{margin:0;display:grid;gap:14px}
+.info dt{font:600 15px Lexend,sans-serif;color:var(--plum)}
+.info dd{margin:2px 0 0;font-size:16px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px}
+.gal>*{border-radius:16px;overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .wide{grid-column:span 2;grid-row:span 2}
+/* footer */
+footer{background:#fbf3f8;color:var(--ink);border-top:4px solid var(--gold)}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{color:var(--plum);margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0;font-size:15.5px;display:grid;gap:7px}
+.fbot{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute)}
+.camb{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:inline-block}
+.camb img{height:40px;width:auto}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;background:#1fa855;color:#fff;border-radius:999px;padding:12px 16px;font:600 15px Lexend,sans-serif;text-decoration:none;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.wa svg{width:22px;height:22px}
+@media(max-width:980px){.g4,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fac{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid rgba(0,0,0,.12)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{min-height:260px}.split,.g2,.contactgrid,.founder{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(3,minmax(0,1fr));height:auto;align-items:stretch;gap:34px 10px}.step{height:auto!important;min-height:110px}.founder img{max-width:340px}}
+@media(max-width:600px){.fac,.gal,.fgrid,form,fieldset{grid-template-columns:minmax(0,1fr)}.gal .wide{grid-column:auto;grid-row:span 1}.gal{grid-auto-rows:210px}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mute)}.cmp td:last-child{background:none}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.wa span{display:none}.hands{display:none}.logo small{display:none}.day{grid-template-columns:minmax(0,1fr);gap:0}.day .t{border-bottom:0;padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== motion + tech look (CSS-only, no extra downloads) ===== */
+.hero,.pagehead{position:relative;overflow:hidden}
+.hero::before,.pagehead::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--plum) 22%,transparent) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(100deg,#000 0%,transparent 55%);mask-image:linear-gradient(100deg,#000 0%,transparent 55%);opacity:.55}
+.pagehead::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 45%,transparent),transparent 70%);pointer-events:none;animation:floaty 9s ease-in-out infinite}
+.hero>*,.pagehead>*{position:relative;z-index:1}
+.pagehead{border-bottom:0}
+.pagehead,.hero{box-shadow:inset 0 -4px 0 var(--gold)}
+@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,18px)}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero figure img{animation:kb 18s ease-out both}
+.hero .txt>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}.hero .txt>*:nth-child(5){animation-delay:.32s}
+.pagehead .wrap>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.pagehead .wrap>*:nth-child(2){animation-delay:.08s}.pagehead .wrap>*:nth-child(3){animation-delay:.16s}
+.proto{background:linear-gradient(90deg,var(--gold),#f2cc55,var(--gold));background-size:200% 100%;animation:shine 6s linear infinite}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px -12px rgba(90,19,71,.35)}
+nav.main a{position:relative;transition:color .2s,background .2s}
+nav.main a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--plum),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(90,19,71,.55)}
+.btn:active{transform:translateY(0)}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--plum) 35%,var(--line));box-shadow:0 18px 36px -20px rgba(90,19,71,.4)}
+.photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.photo:hover img{transform:scale(1.05)}
+.ic{transition:transform .3s}.card:hover .ic{transform:rotate(-6deg) scale(1.08)}
+h2{position:relative}
+.band h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,var(--plum),var(--gold))}
+.facts b{font-variant-numeric:tabular-nums}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== v9 additions ===== */
+.pagehead .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phfig{margin:0;position:relative;aspect-ratio:4/3;border-radius:24px}
+.phfig img{width:100%;height:100%;object-fit:cover;border-radius:24px;position:relative;z-index:1;box-shadow:0 24px 48px -24px rgba(90,19,71,.5)}
+.phfig::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:24px;border:3px solid var(--gold)}
+.phfig::after{content:"";position:absolute;width:90px;height:90px;left:-22px;top:-22px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--plum) 55%,transparent) 1.6px,transparent 2px);background-size:12px 12px;z-index:0}
+.pagehead .phfig img{animation:kb 18s ease-out both}
+.note{background:var(--goldtint);border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-weight:600}
+.meter{display:flex;align-items:center;gap:18px;margin-top:22px;padding:18px 20px}
+.ring{width:96px;height:96px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .trk{stroke:var(--plumtint)}
+.ring .val{stroke:url(#none);stroke:var(--plum);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.meter.go .ring .val{stroke-dashoffset:62.83}
+.mtxt b{font:700 34px/1 Lexend,sans-serif;color:var(--plumhead);display:block;margin-bottom:4px}
+.mtxt span{font-size:15.5px;color:var(--mute)}
+.steps.mastery{position:relative}
+.steps.mastery li{grid-template-columns:48px 48px minmax(0,1fr);align-items:center;position:relative}
+.steps.mastery .mi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--goldtint);color:var(--plum)}
+.steps.mastery .mi svg{width:24px;height:24px}
+.steps.mastery li:nth-child(4) .mi{background:var(--plum);color:#fff}
+.steps.mastery li:nth-child(4){border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.js-anim .steps.mastery li{opacity:0;transform:translateX(36px)}
+.steps.mastery.go li{animation:slidein .6s cubic-bezier(.2,.7,.2,1) both}
+.steps.mastery.go li:nth-child(2){animation-delay:.18s}.steps.mastery.go li:nth-child(3){animation-delay:.36s}.steps.mastery.go li:nth-child(4){animation-delay:.54s}.steps.mastery.go li:nth-child(5){animation-delay:.72s}.steps.mastery.go li:nth-child(6){animation-delay:.9s}
+.steps.mastery.go li .mi{animation:pop .5s .3s both}
+.steps.mastery.go li:nth-child(4) .mi{animation:pop .5s .8s both,pulse 2.4s 1.4s ease-in-out infinite}
+@keyframes slidein{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--plum) 45%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .wide{grid-column:span 2}
+.mosaic{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:130px;gap:10px}
+.mosaic>div{position:relative;border-radius:14px;overflow:hidden}
+.mosaic .m1{grid-column:span 2;grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mosaic>div:hover img{transform:scale(1.06)}
+.mosaic span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--plumhead);font:600 12.5px Lexend,sans-serif;padding:4px 10px;border-radius:999px}
+.skills{align-items:start}
+.streams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.streams>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:linear-gradient(160deg,#fff,var(--plumtint))}
+.streams b{width:100%;font:600 15px Lexend,sans-serif;color:var(--plumhead);margin-bottom:2px}
+.streams span{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.follow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding:20px 24px;border-radius:18px;background:linear-gradient(120deg,#fdeef8,#fff7e3);border:1px solid var(--line)}
+.follow p{margin:.3em 0 0;color:var(--mute)}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{text-decoration:none;font:600 14.5px Lexend,sans-serif;color:var(--plum);background:#fff;border:1.5px solid color-mix(in srgb,var(--plum) 30%,var(--line));padding:8px 14px;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.soc a:hover{background:var(--plum);color:#fff;transform:translateY(-2px)}
+.count{font-size:13.5px;color:var(--mute);margin-top:4px}
+.count.ok{color:var(--green)}
+.mapcard{display:grid;place-items:center;text-align:center;gap:4px;min-height:170px;margin-top:18px;border-radius:16px;text-decoration:none;color:var(--ink);background:
+ linear-gradient(0deg,rgba(255,255,255,.55),rgba(255,255,255,.55)),
+ repeating-linear-gradient(35deg,transparent 0 38px,rgba(90,19,71,.10) 38px 41px),
+ repeating-linear-gradient(-55deg,transparent 0 54px,rgba(235,189,39,.35) 54px 60px),#f4eef2;border:1px solid var(--line);padding:18px;transition:transform .2s,box-shadow .2s}
+.mapcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(90,19,71,.5)}
+.mapcard .pin{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--plum);display:grid;place-items:center;animation:bob 2s ease-in-out infinite}
+.mapcard .pin svg{width:22px;height:22px;color:#fff;transform:rotate(45deg)}
+.mapcard span:last-child{font-size:14px;color:var(--mute)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(max-width:820px){.pagehead .wrap{grid-template-columns:minmax(0,1fr)}.phfig{aspect-ratio:16/9;margin-right:14px}.streams{grid-template-columns:minmax(0,1fr)}.mosaic{grid-auto-rows:110px}}
+@media (prefers-reduced-motion:reduce){.js-anim .steps.mastery li{opacity:1;transform:none}.ring .val{stroke-dashoffset:62.83}}
+
+/* ===== v10: header photo style, apply button, careers ===== */
+.phfig::before,.phfig::after{content:none}
+.pagehead{min-height:clamp(300px,34vw,440px);display:flex;align-items:center}
+.pagehead>.wrap{width:100%;grid-template-columns:minmax(0,1fr)!important;position:static!important}
+.pagehead .phtxt{position:relative;z-index:2}
+.pagehead .phtxt{max-width:min(600px,52%)}
+.pagehead .phfig{position:absolute;top:0;right:0;bottom:0;width:46%;aspect-ratio:auto;border-radius:0;margin:0;z-index:0}
+.pagehead .phfig img{border-radius:0;box-shadow:none;clip-path:ellipse(100% 115% at 100% 50%)}
+.pagehead .phfig::before{content:"";position:absolute;inset:0;clip-path:ellipse(100% 115% at 100% 50%);transform:translateX(-14px);background:linear-gradient(180deg,var(--gold),#f2cc55);z-index:0;opacity:.9}
+.pagehead .phfig img{position:relative;z-index:1}
+.pagehead .phfig::after{content:"";position:absolute;left:4%;bottom:12%;width:110px;height:110px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--plum) 60%,transparent) 1.8px,transparent 2.2px);background-size:13px 13px;z-index:2;animation:floaty 9s ease-in-out infinite}
+.pagehead::after{left:-80px;right:auto}
+@media(max-width:820px){
+ .pagehead{display:block;min-height:0;padding-bottom:0}
+ .pagehead .phtxt{max-width:none}
+ .pagehead .phfig{position:relative;width:auto;height:auto;aspect-ratio:16/9;margin:22px calc(-1*max(5vw,16px)) 0}
+ .pagehead .phfig img{clip-path:ellipse(120% 100% at 50% 100%)}
+ .pagehead .phfig::before{clip-path:ellipse(120% 100% at 50% 100%);transform:translateY(-10px)}
+ .pagehead .phfig::after{left:auto;right:6%;bottom:auto;top:-10px;width:80px;height:80px}
+}
+nav.main a.cta{background:linear-gradient(135deg,var(--gold),#f2cc55);color:var(--plumhead);font-weight:700;font-size:15.5px;padding:10px 18px;margin-left:10px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 18px -6px rgba(235,189,39,.9),0 0 0 2px #fff,0 0 0 3.5px var(--plum);position:relative;overflow:hidden;animation:ctaPulse 2.8s ease-in-out infinite}
+nav.main a.cta::after{content:"";position:absolute;inset:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:sweep 3.2s ease-in-out infinite;height:auto;bottom:0;border-radius:0}
+nav.main a.cta:hover{color:var(--plumhead);background:#f2cc55;transform:translateY(-1px)}
+nav.main a.cta svg,.btn.apply svg{width:17px;height:17px;transition:transform .2s}
+nav.main a.cta:hover svg,.btn.apply:hover svg{transform:translateX(3px)}
+.btn.big{font-size:18px;padding:16px 28px}
+.btn.apply{box-shadow:0 10px 24px -10px rgba(235,189,39,.95),0 0 0 3px #fff,0 0 0 5px var(--plum);position:relative;overflow:hidden}
+.btn.apply::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 6px 18px -6px rgba(235,189,39,.9),0 0 0 2px #fff,0 0 0 3.5px var(--plum)}50%{box-shadow:0 6px 26px -4px rgba(235,189,39,1),0 0 0 2px #fff,0 0 0 6px color-mix(in srgb,var(--plum) 35%,transparent)}}
+@media(max-width:1060px){nav.main a.cta{margin:8px 0 0;justify-content:center}}
+.ticks.cols2{columns:2;column-gap:48px;margin-top:14px}
+.ticks.cols2 li{break-inside:avoid;margin-bottom:12px}
+@media(max-width:700px){.ticks.cols2{columns:1}}
+@media (prefers-reduced-motion:reduce){nav.main a.cta::after,.btn.apply::after{display:none}}
+.mapply{display:none}
+@media(max-width:1060px){.mapply{display:inline-flex;margin-left:auto;margin-right:8px;text-decoration:none;font:700 14.5px Lexend,sans-serif;color:var(--plumhead);background:linear-gradient(135deg,var(--gold),#f2cc55);padding:9px 14px;border-radius:999px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--plum);animation:ctaPulse 2.8s ease-in-out infinite;white-space:nowrap}.mapply+.menu{margin-left:0}}
+@media(max-width:440px){.logo>span:not(.chip){display:none}}
+.fmsg{margin:18px 0 0;padding:6px 0 0 22px;border-left:4px solid var(--gold);position:relative;font-size:17px}
+.fmsg p{margin:.6em 0}
+.fmsg .sig{margin-top:12px;font:600 15px Lexend,sans-serif;color:var(--plum)}
+.founder{align-items:start}
+/* ===== v12: optional Google sign-in + admin view ===== */
+.acct{position:relative;flex:none}
+.acctbtn{display:inline-flex;align-items:center;gap:7px;height:40px;min-width:40px;padding:0 12px 0 10px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--plumhead);font:600 14px Lexend,sans-serif;cursor:pointer;white-space:nowrap}
+.acctbtn:hover{border-color:var(--plum)}
+.acctbtn svg{width:18px;height:18px;flex:none}
+.acctbtn .av{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-4px;background:var(--plumtint);display:grid;place-items:center;font-size:13px;color:var(--plum)}
+.acctbtn .tag{background:var(--plum);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px;letter-spacing:.04em}
+.acctpop{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -18px rgba(90,19,71,.45);padding:18px;z-index:40;color:var(--ink);font-size:15px}
+.acctpop[hidden]{display:none}
+.acctpop h3{margin:0 0 4px;font-size:17px;color:var(--plumhead)}
+.acctpop p{margin:.3em 0 .8em;color:var(--mute);font-size:14px}
+.acctpop .gbtn{min-height:44px;display:flex;justify-content:center}
+.acctpop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acctpop .row .btn{font-size:14px;padding:9px 14px}
+.acctpop input{width:100%;font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:10px}
+.acctpop .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.acctpop .who img,.acctpop .who .av{width:40px;height:40px;border-radius:50%;background:var(--plumtint);display:grid;place-items:center;font:700 16px Lexend,sans-serif;color:var(--plum)}
+.acctpop small.note2{display:block;font-size:12.5px;color:var(--mute);margin-top:10px}
+.adminbar{background:linear-gradient(90deg,#fdeef8,#fff7e3);border-bottom:2px solid var(--plum);color:var(--plumhead);font-size:14.5px;padding:8px max(4vw,16px)}
+.adminbar[hidden]{display:none}
+.adminbar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.adminbar b{background:var(--plum);color:#fff;border-radius:999px;padding:3px 10px;font:600 12px Lexend,sans-serif;letter-spacing:.06em}
+.adminbar button{font:600 13.5px Lexend,sans-serif;background:#fff;border:2px solid var(--plum);color:var(--plum);border-radius:999px;padding:5px 12px;cursor:pointer}
+.adminbar button[aria-pressed="true"]{background:var(--plum);color:#fff}
+html.adm-ph .ph,html.adm-ph [data-todo]{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:1060px){.acct{order:2}.mapply{order:1}.menu{order:3}.acctbtn .lbl{display:none}.acctbtn{padding:0 9px}.mapply{margin-right:0}.acct{margin-right:2px}}
+@media(max-width:440px){.acctbtn .tag{display:none}}
+@media(max-width:600px){.acct,.hdr{position:static!important}.acctpop{left:16px;right:16px;width:auto;top:calc(100% + 6px)}}
+.adminbar{position:sticky;z-index:19}
+.adminbar button.save{background:var(--gold);border-color:var(--plumhead);color:var(--plumhead)}
+.adminbar button:disabled{opacity:.5;cursor:default}
+.adminbar button[hidden]{display:none}
+#admMsg{font-weight:600;color:var(--plum)}
+@media(max-width:700px){.adminbar{font-size:13px;padding:6px 16px}.adminbar .who2{display:none}.adminbar .in{gap:6px 8px}.adminbar button{padding:4px 10px;font-size:12.5px}}
+html.editing [data-ek]{outline:1px dashed rgba(138,35,119,.45);outline-offset:3px;cursor:text;border-radius:3px}
+html.editing [data-ek]:hover,html.editing [data-ek]:focus{outline:2px solid var(--plum);background:rgba(235,189,39,.14)}
+html.editing img[data-ik]{cursor:pointer;outline:3px dashed var(--gold);outline-offset:-3px}
+html.editing img[data-ik]:hover{filter:brightness(.8)}
+html.editing .rv{opacity:1!important;transform:none!important}
+nav.main a{flex-shrink:0}
+@media(max-width:1380px) and (min-width:1061px){.acctbtn .lbl,.acctbtn .tag{display:none}.acctbtn{padding:0 9px}.hdr{gap:12px}}
+@media(max-width:1240px) and (min-width:1061px){.logo small{display:none}}
+.admstep{padding:16px 18px;position:relative}
+.admstep b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;font:700 15px Lexend,sans-serif;margin-bottom:8px}
+.admstep h3{margin:0 0 4px;font-size:17px;color:var(--plumhead)}
+.admstep p{margin:0;font-size:15px;color:var(--mute)}
+.camb{cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.loginmodal{position:fixed;inset:0;z-index:60;background:rgba(90,19,71,.35);display:grid;place-items:center;padding:16px}
+.loginmodal[hidden]{display:none}
+.lgbox{background:#fff;border-radius:18px;padding:26px 24px 22px;width:min(380px,100%);position:relative;box-shadow:0 24px 60px -20px rgba(90,19,71,.6);border-top:5px solid var(--gold)}
+.lgbox h2{margin:0 0 14px;color:var(--plumhead);font-size:22px}
+.lgx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
+.lgor{text-align:center;color:var(--mute);margin:14px 0 8px;font-size:14px}
+.pwform{display:grid!important;grid-template-columns:1fr!important;gap:14px;margin-top:10px}
+.pwform>*{grid-column:1/-1!important}
+.pwform label{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--ink)}
+.pwform input{font:inherit;font-weight:400;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.pwform input:focus{outline:none;border-color:var(--plum)}
+.pwform small{font-weight:400;color:var(--mute);font-size:13px}
+.pwmsg{margin:0;min-height:1.2em;font-weight:600;font-size:14.5px}
+.pwmsg.bad{color:#b4231c}.pwmsg.good{color:#3f7a22}
+.tcard{margin:0;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;position:relative;border-top:4px solid var(--gold)}
+.tcard blockquote{margin:0;font-size:16.5px;line-height:1.55;color:var(--ink)}
+.tcard blockquote::before{content:"";display:block;width:34px;height:24px;margin-bottom:8px;background:radial-gradient(circle at 30% 50%,var(--plum) 0 6px,transparent 7px),radial-gradient(circle at 75% 50%,var(--plum) 0 6px,transparent 7px);opacity:.25}
+.tcard figcaption{margin-top:auto;display:grid;gap:2px}
+.tcard figcaption b{font:600 15.5px Lexend,sans-serif;color:var(--plumhead)}
+.tcard figcaption span{font-size:14px;color:var(--mute)}
+.tcard.draft{border:2px dashed var(--gold);border-top-width:4px;background:var(--goldtint)}
+.tcard .dtag{position:absolute;top:12px;right:12px;font:600 11.5px Lexend,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--plumhead);padding:3px 9px;border-radius:999px}
+.logo img{height:60px}
+@media(max-width:440px){.logo img{height:52px}}
+</style>
+
+<div class="proto"><b>Prototype</b> for review · gold dashed boxes mark content still to supply</div>
+
+<header>
+  <div class="hdr">
+    <a class="logo" href="#home" aria-label="The Lab School home"><span class="chip"><img src="img/logo.png" alt="The Lab School: Developing mastery &amp; independence"></span></a>
+    <a class="mapply" href="#apply">Apply</a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav">
+      <a href="#about">About</a>
+      <a href="#learning">Learning model</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#life">Life at TLS</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#apply">Apply now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="adminbar" id="adminBar" hidden><div class="in"><b>ADMIN</b><span id="adminWho" class="who2"></span><button type="button" id="admEdit" aria-pressed="false">Edit page</button><button type="button" id="admSave" class="save" disabled>Save changes</button><button type="button" id="admDiscard" hidden>Discard</button><button type="button" id="admUndo" hidden>Undo last save</button><button type="button" id="admPh" aria-pressed="false">Highlight content to supply</button><span id="admCount"></span><span id="admMsg" role="status" aria-live="polite"></span><button type="button" id="admPw">Change password</button><button type="button" id="admOut">Sign out</button></div></div>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div class="txt">
+      <div class="who">Grade 5 to A Levels · Cambridge curriculum · North Nazimabad, Karachi</div>
+      <h1>A research based institution that strives to produce holistically-developed, critical and creative thinkers to lead in every aspect of life.</h1>
+      <div class="btns">
+        <a class="btn gold big apply" href="#apply">Apply now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn line" href="#admissions">Admissions 2027–28</a>
+      </div>
+    </div>
+    <figure><img src="img/robotics.jpg" alt="Three TLS students building and coding a robot together"><span class="cap">Robotics is part of every student's programme</span></figure>
+  </div>
+  <div class="facts">
+    <div><b>80%</b><span>mastery before moving on</span></div>
+    <div><b>1 advisor</b><span>for every student</span></div>
+    <div><b>Grade 5 → A Levels</b><span>one school, one pathway</span></div>
+    <div><b>Cambridge</b><span>O Level &amp; A Level exams</span></div>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <h2>Why families choose TLS</h2>
+    <p class="lead">Every student learns at his own pace, is known by an adult who guides him, and grows in character as much as in grades.</p>
+    <div class="g3" style="margin-top:26px">
+      <div class="card reason"><div class="ic" style="background:color-mix(in srgb,var(--coral) 16%,transparent);color:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M6 16l4-5 3 3 5-7"/></svg></div><h3>Learn it properly, then move on</h3><p>Students move to the next topic only after showing at least 80% mastery. Time is flexible; understanding is not. No more "ratta".</p></div>
+      <div class="card reason"><div class="ic" style="background:color-mix(in srgb,var(--sky) 16%,transparent);color:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2 1-3.8 3-4.3 1.8.4 3 2 3 4.3"/></svg></div><h3>A personal advisor</h3><p>Each student is paired with an advisor who helps him set weekly goals, tracks progress with him and keeps parents in the loop.</p></div>
+      <div class="card reason"><div class="ic" style="background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Character and Tarbiyah</h3><p>A daily ethics and values session after Zohr, Tarbiyah and leadership sessions shape young people who are honest, kind and responsible.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>One pathway, from Grade 5 to A Levels</h2>
+    <p class="lead">Students are grouped by mastery and independence, not just age. Each level builds on the last, and a student moves up when he is ready.</p>
+    <div class="path" id="path"></div>
+    <div class="pathnote"><span>Ages as of 1 August of the entry year.</span><span>Huffaz students receive a 1-year age relaxation.</span></div>
+  </div></div>
+
+  <div class="band"><div class="wrap split">
+    <div>
+      <h2>School, done differently</h2>
+      <p class="lead" style="margin-bottom:18px">How learning at TLS compares with a typical school.</p>
+      <div class="scroll"><table class="cmp stack">
+        <thead><tr><th>Typical school</th><th>At The Lab School</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Typical school">Everyone moves up after a fixed time</td><td data-l="At TLS">A student moves up when he has mastered the work</td></tr>
+          <tr><td data-l="Typical school">The teacher decides what is learned and when</td><td data-l="At TLS">Students set weekly goals with their advisor</td></tr>
+          <tr><td data-l="Typical school">Homework and worksheets every night</td><td data-l="At TLS">Well-used school time means goals are met at school</td></tr>
+          <tr><td data-l="Typical school">A report card each term</td><td data-l="At TLS">Live goal trackers and student-led parent meetings</td></tr>
+        </tbody>
+      </table></div>
+      <a class="btn plum" href="#learning" style="margin-top:22px">See our learning model</a>
+    </div>
+    <div class="photo" style="aspect-ratio:4/3"><img src="img/laptops.jpg" alt="Two students working through a lesson on a laptop"></div>
+  </div></div>
+
+  <div class="band goldband" id="admstrip"><div class="wrap">
+    <div class="split" style="align-items:start">
+      <div>
+        <h2>Admissions for 2027–28</h2>
+        <p class="lead">Entry is open from Pre-Level-I (Grade 5) to A Levels. We currently offer classes from Middle School onwards, for boys only. Start with an orientation session, then the admission test and family interview.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+          <a class="btn plum" href="#admissions">How to apply</a>
+          <a class="btn line" href="#apply" style="color:var(--plum)">Send an admission query</a>
+        </div>
+      </div>
+      <div class="g2" style="gap:12px">
+        <div class="card admstep"><b>1</b><h3>Orientation</h3><p>Learn about the TLS model, online or in person.</p></div>
+        <div class="card admstep"><b>2</b><h3>Request form</h3><p>Submit the form with the required documents.</p></div>
+        <div class="card admstep"><b>3</b><h3>Test and interview</h3><p>English, Mathematics and Urdu, then a family interview.</p></div>
+        <div class="card admstep"><b>4</b><h3>Offer</h3><p>A decision within two working days.</p></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Life at TLS</h2>
+    <p class="lead" style="margin-bottom:22px">Labs, workshops, courts and quiet corners for reading. Here's a glimpse.</p>
+    <div class="gal">
+      <div class="wide"><img src="img/trip.jpg" alt="TLS students together on a school trip"></div>
+      <div><img src="img/presenter.jpg" alt="A TLS student presenting his work to an audience"></div>
+      <div><img src="img/library2.jpg" alt="The TLS library shelves"></div>
+      <div><img src="img/library.jpg" alt="A teacher and student reading together in the library"></div>
+      <div><img src="img/tugofwar.jpg" alt="TLS students in a tug of war at sports day"></div>
+    </div>
+    <!-- DEVELOPER NOTE: optional live feed. Replace this strip with a free Instagram/Facebook feed widget (e.g. Behold, Elfsight, SnapWidget) connected to the school accounts so new posts appear automatically. -->
+    <div class="follow"><div><h3>See what's happening at TLS</h3><p>Our latest news, events and photos are posted on our social channels.</p></div><div class="soc">
+      <a href="https://www.instagram.com/tls_thelabschool" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/thelabschool.pk" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.youtube.com/@TheLabSchool" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/company/the-lab-school-pk/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>What parents and students say</h2>
+    <!-- Parent quotes: translated from Urdu, from the school's own YouTube testimonial https://www.youtube.com/watch?v=Y_YxkcvR8Gg -->
+    <div class="g3 tq" style="margin-top:18px">
+      <figure class="card tcard"><blockquote>"There is no rote learning here. Time management, creativity, hands-on learning, leadership and teamwork were the reasons we chose TLS, and alhamdulillah, after five or six years we can see them in our children."</blockquote><figcaption><b>Muhammad Waqar</b><span>Parent of two TLS students</span></figcaption></figure>
+      <figure class="card tcard"><blockquote>"I am a software engineer myself, but I never taught my children programming. Whatever they have learned, they learned at this school."</blockquote><figcaption><b>Muhammad Waqar</b><span>Parent of two TLS students</span></figcaption></figure>
+      <figure class="card tcard"><blockquote>"Before starting anything, they think deeply about what should be done and how. They don't just begin an assignment. They take the initiative and see it through."</blockquote><figcaption><b>Muhammad Waqar</b><span>Parent of two TLS students</span></figcaption></figure>
+    </div>
+    <p style="margin-top:14px"><a href="https://www.youtube.com/watch?v=Y_YxkcvR8Gg" target="_blank" rel="noopener" style="color:var(--plum);font-weight:600">Watch parents share their TLS experience on YouTube →</a></p>
+    <h3 style="margin-top:34px;color:var(--plumhead)">From our alumni</h3>
+    <!-- DRAFT: alumni messages written for review. Replace with real alumni words, names and permission before launch. -->
+    <div class="g3 tq" style="margin-top:14px">
+      <figure class="card tcard draft"><span class="dtag">Draft</span><blockquote>"At TLS I learned to set my own goals every week and own them. That habit carried me through A Levels and still guides how I work today."</blockquote><figcaption><b>Alumni name</b><span>Batch year · to confirm</span></figcaption></figure>
+      <figure class="card tcard draft"><span class="dtag">Draft</span><blockquote>"My advisor knew me, not just my marks. Having someone who believed in me and checked in every week made me want to do my best."</blockquote><figcaption><b>Alumni name</b><span>Batch year · to confirm</span></figcaption></figure>
+      <figure class="card tcard draft"><span class="dtag">Draft</span><blockquote>"Robotics, projects and presenting in front of parents taught me to think, build and speak with confidence. TLS taught me how to learn."</blockquote><figcaption><b>Alumni name</b><span>Batch year · to confirm</span></figcaption></figure>
+    </div>
+  </div></div>
+
+  <div class="band plumband"><div class="wrap split">
+    <div><h2>Ready to join TLS?</h2><p class="lead">Send an admission query and the admissions team usually replies within one working day.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start"><a class="btn gold big apply" href="#apply">Apply now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#contact" style="color:var(--plum)">Contact us</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" data-page="about" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">About TLS</div>
+    <h1>A school built around how students actually learn</h1>
+    <p class="lead">If a student can't learn the way we teach, we teach him the way he learns.</p>
+    </div>
+    <figure class="phfig"><img src="img/hall.jpg" alt="Students listening to a classmate present in a TLS learning hall"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap g2">
+    <div class="card tint" style="border:0"><h3 style="color:var(--plumhead)">Our vision</h3><p style="font-size:20px;font-family:Lexend,sans-serif;line-height:1.35;margin-top:10px">A research based institution that strives to produce holistically-developed, critical and creative thinkers to lead in every aspect of life.</p></div>
+    <div class="card goldband" style="border:0"><h3 style="color:var(--goldink)">Our mission</h3><p style="font-size:17px;margin-top:10px">Developing fully empowered future citizens by pioneering models that put the learner at the centre of the education experience.</p></div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap split">
+    <div>
+      <h2>What we believe</h2>
+      <p>Every child is different. Students have different learning styles and do best when they can learn at their own pace, in a place that is safe, nurturing and stimulating.</p>
+      <p>Three things make that possible at TLS:</p>
+      <ul class="ticks"><li><b>The teacher as mentor.</b> Teachers guide and open doors to knowledge rather than being its only source.</li><li><b>Curiosity as a guide.</b> Students explore subjects connected to their lives and interests, which builds real motivation.</li><li><b>Respect for all beings and things.</b> A culture of open dialogue where it is safe to try, fail and try again.</li></ul>
+      <p>Our curriculum follows Cambridge International (CAIE) standards, delivered through a personal approach for each student.</p>
+    </div>
+    <div class="photo" style="aspect-ratio:4/3"><img src="img/library.jpg" alt="A teacher and student reading together in the library"></div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>How TLS is different</h2>
+    <p class="lead" style="margin-bottom:18px">The ideas behind our model, in practice.</p>
+    <div class="scroll"><table class="cmp stack">
+      <thead><tr><th>In most schools</th><th>At The Lab School</th></tr></thead>
+      <tbody>
+        <tr><td data-l="In most schools">Classes are formed only by age</td><td data-l="At TLS">Groups reflect a student's independence and academic level as well as age</td></tr>
+        <tr><td data-l="In most schools">Promotion comes after a fixed amount of time</td><td data-l="At TLS">Promotion comes when a student shows mastery and readiness</td></tr>
+        <tr><td data-l="In most schools">Learning is about covering the syllabus</td><td data-l="At TLS">Learning is about understanding big ideas, building thinking skills and character alongside content</td></tr>
+        <tr><td data-l="In most schools">The textbook and teacher are the only sources</td><td data-l="At TLS">Students learn from teachers, from each other and through guided online learning</td></tr>
+        <tr><td data-l="In most schools">The timetable is a list of subjects</td><td data-l="At TLS">The day mixes self-paced work, small-group seminars and projects</td></tr>
+        <tr><td data-l="In most schools">Pressure comes from exams and deadlines</td><td data-l="At TLS">Owning their goals lowers stress; advisors, subject teachers and the career advisor work as one team around each boy</td></tr>
+        <tr><td data-l="In most schools">Evidence of learning is a grade sheet</td><td data-l="At TLS">Evidence is a portfolio of work and a record of skills mastered</td></tr>
+      </tbody>
+    </table></div>
+  </div></div>
+
+  <div class="band"><div class="wrap founder">
+    <img src="img/founder.jpg" alt="Sir Azfar-Ul-Haque, founder of The Lab School">
+    <div>
+      <div style="color:var(--plum);font-weight:700">Founder's message</div>
+      <h2>Sir Azfar-Ul-Haque</h2>
+      <!-- DRAFT: founder's message written for review. Sir Azfar to approve or edit before launch. -->
+      <blockquote class="fmsg">
+        <p>For too long, schooling has asked every child to learn the same thing, in the same way, at the same speed. Some race ahead and get bored; others fall behind and are moved on anyway, carrying gaps that grow year after year. I started The Lab School because I believe there is a better way.</p>
+        <p>At TLS, a student moves forward only when he has truly mastered what he is learning. Time can vary; understanding cannot. Each student has an advisor who knows him well, sets goals with him every week and helps him take charge of his own learning. Our classrooms are places to question, build, test and try again, not to memorise and forget.</p>
+        <p>But knowledge alone is not enough. We want our students to grow in character as much as in grades: honest, kind, responsible and rooted in their faith, with the confidence to think for themselves and the skills to lead in every walk of life.</p>
+        <p>This is a school built on research and constant improvement, and on a partnership with parents. I invite you to attend an orientation, ask questions and see the difference for yourself.</p>
+        <div class="sig">Sir Azfar-Ul-Haque, Founder</div>
+      </blockquote>
+      <p style="margin-top:16px">Sir Azfar completed his MBA at the Institute of Business Administration (IBA) and went on to start IBA Grads. Convinced that schooling in Pakistan needed a new approach, he founded The Lab School to put mastery, independence and character at the centre of education.</p>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>Board of Advisors</h2>
+    <p class="lead" style="margin-bottom:22px">Short bios shown here; each advisor should confirm their current role before launch.</p>
+    <div class="g2" id="board"></div>
+  </div></div>
+</section>
+
+<!-- ================= LEARNING ================= -->
+<section class="page" data-page="learning" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">Our learning model</div>
+    <h1>Mastery first. Every student, at his own pace.</h1>
+    <p class="lead">Understanding, not memorising. Students move forward when they truly know the work, with the support they need to get there.</p>
+    </div>
+    <figure class="phfig"><img src="img/laptops.jpg" alt="Two students working through a lesson on a laptop"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Mastery-based learning</h2>
+      <p>Each subject is broken into clear concepts and skills. A student moves on only when he shows at least <b>80% proficiency</b>. In most schools time is fixed and understanding varies; at TLS, time can vary but understanding is secured for everyone.</p>
+      <p>This is the opposite of the "ratta" system: what is learned here is understood, connected to real life and remembered.</p>
+      <div class="pills"><span>Deeper understanding</span><span>Self-paced</span><span>Confidence</span><span>Real-world problem solving</span></div>
+      <div class="meter card">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val"/></svg>
+        <div class="mtxt"><b class="mnum" data-to="80">0%</b><span>The mastery bar. A student moves to the next module only once he reaches it.</span></div>
+      </div>
+      <div class="photo" style="aspect-ratio:16/9;margin-top:18px"><img src="img/robobuild.jpg" alt="A TLS student testing the robot car he built" loading="lazy"></div>
+    </div>
+    <ol class="steps mastery" style="margin-top:0">
+      <li><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><h4>Clear objectives</h4><p>Every unit starts with measurable goals the student understands.</p></div></li>
+      <li><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><h4>Interactive teaching</h4><p>Hands-on activities, discussion and real examples, not lectures alone.</p></div></li>
+      <li><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M10 4v5l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V4"/></svg></span><div><h4>Ongoing checks</h4><p>Short assessments and projects show what he knows and what is missing.</p></div></li>
+      <li><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><div><h4>80% mastery</h4><p>The bar for every subject before moving to the next module.</p></div></li>
+      <li><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></span><div><h4>Support or stretch</h4><p>Extra sessions for those who need time; enrichment for those who are ready.</p></div></li>
+      <li><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span><div><h4>Final assessment</h4><p>Tests application and problem-solving, not just recall.</p></div></li>
+    </ol>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>Students take charge of their learning</h2>
+    <div class="g3" style="margin-top:20px">
+      <div class="card"><h3>Weekly goal setting</h3><p>With his advisor, each student plans his own goals and schedule for the week, and tracks them on his Personalized Learning Plan.</p></div>
+      <div class="card"><h3>Flexible classrooms</h3><p>Spaces for group work and for quiet study, so every learning style has a place.</p></div>
+      <div class="card"><h3>Student-led parent meetings</h3><p>Students present their own progress to parents and teachers, building accountability and confidence.</p></div>
+      <div class="card"><h3>One-on-one advisory</h3><p>A personal advisor guides each student through academic and personal challenges.</p></div>
+      <div class="card"><h3>Projects and trips</h3><p>Interdisciplinary projects, excursions and field trips connect lessons to the world outside.</p></div>
+      <div class="card"><h3>Parent awareness sessions</h3><p>Regular sessions help parents understand the model and support their son at home.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap split">
+    <div>
+      <h2>Showing what they've learned</h2>
+      <p>At TLS, progress is something students show, not just a mark on a report card.</p>
+      <ul class="ticks">
+        <li><b>Weekly goal tracking.</b> Students meet their advisor one-on-one every week to set goals, reflect on what worked and plan the next step. Parents can follow goals on the school's parent app.</li>
+        <li><b>Portfolios.</b> Each student builds a portfolio of work showing mastery across academic and non-academic areas.</li>
+        <li><b>Exhibitions.</b> At the end of each term, every student presents his work to family and friends, practising public speaking along the way.</li>
+        <li><b>Student-led conferences.</b> Students lead the parent-teacher meetings about their own progress.</li>
+      </ul>
+    </div>
+    <div class="photo" style="aspect-ratio:3/2"><img src="img/exhibition.jpg" alt="A TLS student presenting at an exhibition to a hall of students and parents"></div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>How learning works at TLS</h2>
+      <ul class="ticks">
+        <li><b>Personal.</b> Each student's path and pace is shaped with him, using blended learning where it helps.</li>
+        <li><b>Project-based.</b> Projects, often designed by students, link subjects together and to real problems.</li>
+        <li><b>Inquiry-led.</b> Big questions drive projects; students learn to ask good questions themselves.</li>
+        <li><b>Mixed-age learning.</b> Older students coach younger ones, building collaboration rather than competition.</li>
+        <li><b>Learning with the community.</b> Guest speakers, field studies, community service, and public exhibitions of student work through the year.</li>
+        <li><b>Beyond the term.</b> No compulsory daily homework, and learning opportunities during school breaks.</li>
+        <li><b>Always improving.</b> Diagnostic, ongoing and final assessments, goal tracking and teacher conferences guide each next step; results are shared with students and parents.</li>
+      </ul>
+    </div>
+    <div class="duo">
+      <div class="photo" style="aspect-ratio:4/3"><img src="img/sciencelab2.jpg" alt="Students working in the TLS science lab" loading="lazy"></div>
+      <div class="photo" style="aspect-ratio:4/3"><img src="img/makerspace.jpg" alt="Students building in the maker space" loading="lazy"></div>
+      <div class="photo wide" style="aspect-ratio:16/7"><img src="img/rocket.jpg" alt="Students launching a water rocket they built" loading="lazy"></div>
+    </div>
+  </div></div>
+
+  <div class="band plumband"><div class="wrap">
+    <h2>What a TLS graduate carries with him</h2>
+    <div class="g3" style="margin-top:20px" id="grad"></div>
+  </div></div>
+</section>
+
+<!-- ================= PROGRAMMES ================= -->
+<section class="page" data-page="programmes" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">Academic programmes</div>
+    <h1>Middle School, O Levels and A Levels</h1>
+    <p class="lead">The Lab School follows the Cambridge International (CAIE) curriculum. Our students sit Cambridge O Level and A Level examinations, administered in Pakistan by the British Council.</p>
+    </div>
+    <figure class="phfig"><img src="img/olevel.jpg" alt="O Level students in a seminar"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Middle School <span style="color:var(--mute);font-size:.6em;font-weight:500">Pre-Level-I to Level-III · ages 9–13</span></h2>
+      <p>Middle School builds fluency in reading, writing, mathematics, languages and programming, and introduces wider ideas: wellness, the arts, science, civics, finance, economics and statistics.</p>
+      <div class="pills"><span>English</span><span>Mathematics</span><span>Science</span><span>Urdu</span><span>Programming</span><span>Robotics</span></div>
+    </div>
+    <div class="photo"><img src="img/laptops.jpg" alt="Two Middle School students working through a lesson on a laptop"></div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap g2">
+    <div class="card"><h3>English</h3><p>Students read a wide range of texts, discuss themes and structure, and back their arguments with evidence. Term-long writing projects with peer and teacher feedback build style, organisation, grammar and spelling.</p></div>
+    <div class="card"><h3>Mathematics</h3><p>A self-paced programme using online practice (including Khan Academy), teacher-recorded lessons and the CAIE-approved D series (books 1–4), supported by small-group and one-on-one lessons. Benchmarks are aligned with Cambridge, with assessments after every topic. Maths activities through the year keep interest high.</p></div>
+    <div class="card"><h3>Science</h3><p>Students learn by investigating: designing, running and reflecting on experiments, alone and with peers. Cambridge-recommended texts and a Personalized Learning Plan let each student work at his pace, and mistakes are treated as part of learning.</p></div>
+    <div class="card"><h3>Urdu</h3><p>Reading, writing and speaking our national language with confidence, through creative writing, poetry and great works of Urdu literature, so students value their heritage as they grow.</p></div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap g2 skills">
+    <div>
+      <h2>Skills and sport</h2>
+      <h4 style="margin-top:14px">Skill development</h4>
+      <div class="pills"><span>Carpentry</span><span>Art, design &amp; calligraphy</span><span>Basic auto mechanics</span><span>Executive function</span></div>
+      <h4 style="margin-top:18px">Sports</h4>
+      <div class="pills"><span>Athletics</span><span>Basketball</span><span>Futsal</span><span>Table tennis</span><span>Gymnastics</span></div>
+      <h4 style="margin-top:18px">Optional courses (parent-funded)</h4>
+      <div class="pills"><span>Swimming</span><span>Shooting / archery</span></div>
+      <p style="font-size:15px;color:var(--mute);margin-top:12px">Robotics is part of the core programme for every student.</p>
+    </div>
+    <div class="mosaic">
+      <div class="m1"><img src="img/robotics.jpg" alt="Students building and coding a robot" loading="lazy"><span>Robotics</span></div>
+      <div><img src="img/carpentry.jpg" alt="The carpentry workshop" loading="lazy"><span>Carpentry</span></div>
+      <div><img src="img/prints.jpg" alt="3D-printed models designed by students" loading="lazy"><span>3D design</span></div>
+      <div><img src="img/sciencelab2.jpg" alt="Hands-on work in the science lab" loading="lazy"><span>Science lab</span></div>
+      <div><img src="img/speaker.jpg" alt="A student giving a presentation" loading="lazy"><span>Public speaking</span></div>
+      <div><img src="img/computerlab.jpg" alt="Students coding in the computer lab" loading="lazy"><span>Programming</span></div>
+      <div class="m1"><img src="img/futsal.jpg" alt="A student taking a shot in futsal practice" loading="lazy"><span>Futsal</span></div>
+      <div><img src="img/court.jpg" alt="The TLS basketball court" loading="lazy"><span>Basketball</span></div>
+      <div><img src="img/indoor.jpg" alt="Students in a PE session in the indoor sports area" loading="lazy"><span>PE and fitness</span></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap g2">
+    <div class="card">
+      <h2>O Levels <span style="color:var(--mute);font-size:.6em;font-weight:500">O-I onwards · from age 13</span></h2>
+      <p>Our O Level programme carries the same approach as Middle School: critical thinking, problem solving and creativity, with experienced subject teachers who also mentor and personalise their teaching for each student.</p>
+      <h4 style="margin-top:14px">Subjects offered</h4>
+      <div class="pills"><span>Mathematics</span><span>English</span><span>Urdu</span><span>Islamiyat</span><span>Physics</span><span>Chemistry</span><span>Biology</span><span>Computer Science</span><span>Pakistan Studies</span><span>History</span><span>Geography</span><span>Economics</span><span>Business Studies</span><span>Accounting</span></div>
+      <p style="font-size:15px;color:var(--mute);margin-top:10px">Students take 8 subjects: 5 compulsory and 3 optional. A further optional subject can be arranged when enough students choose it.</p>
+    </div>
+    <div class="card">
+      <h2>A Levels</h2>
+      <p>Our A Level programme builds on the O Level and Middle School years, with depth, advanced problem solving and intellectual independence. Specialist teachers who are also mentors help students handle demanding concepts and prepare for exams with confidence, while building the research, analysis and leadership skills universities look for.</p>
+      <h4 style="margin-top:14px">Subject combinations</h4>
+      <div class="streams">
+        <div><b>Pre-Medical</b><span>Physics</span><span>Chemistry</span><span>Biology</span></div>
+        <div><b>Pre-Engineering (General)</b><span>Physics</span><span>Chemistry</span><span>Mathematics</span></div>
+        <div><b>Pre-Engineering (CS)</b><span>Physics</span><span>Chemistry</span><span>Computer Science</span></div>
+        <div><b>Business</b><span>Economics</span><span>Accounting</span><span>Business Studies</span><span>Mathematics</span><span>Urdu</span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>Co-curricular clubs</h2>
+    <div class="g4" style="margin-top:18px">
+      <div class="card"><h3>Debate</h3><p>Research, reasoning and confident public speaking on current events and ethical questions.</p></div>
+      <div class="card"><h3>Arabic</h3><p>Language, literature, history and culture of the Arabic-speaking world.</p></div>
+      <div class="card"><h3>First Aid</h3><p>CPR, wound care and emergency response, and the responsibility to help others.</p></div>
+      <div class="card"><h3>STEM club</h3><p>Python programming, robotics, engineering design and hands-on experiments.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= LIFE ================= -->
+<section class="page" data-page="life" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">Life at TLS</div>
+    <h1>Spaces to build, play, read and grow</h1>
+    <p class="lead">From the maker space to the futsal court, every space supports how our students learn.</p>
+    </div>
+    <figure class="phfig"><img src="img/tugofwar.jpg" alt="TLS students in a tug of war at sports day"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Facilities</h2>
+    <div class="fac" id="fac" style="margin-top:20px"></div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap g3">
+    <div>
+      <h2>Character building</h2>
+      <p>Character education is part of the curriculum, not an extra.</p>
+      <ul class="ticks"><li><b>Tarbiyah</b> for respect, integrity and empathy</li><li><b>Ethics and values</b> every day after Zohr</li><li><b>Values and leadership</b> sessions to grow thoughtful leaders</li></ul>
+    </div>
+    <div>
+      <h2>STEM education</h2>
+      <p>Science, technology, engineering and maths, hands on.</p>
+      <ul class="ticks"><li><b>Robotics</b>, core for every student: build and code robots</li><li><b>Programming</b> in languages used today</li><li><b>Entrepreneurship</b> from idea to execution</li></ul>
+    </div>
+    <div>
+      <h2>Student wellbeing</h2>
+      <p>Wellbeing sits at the heart of school life.</p>
+      <ul class="ticks"><li><b>Trusting relationships</b> with teachers who listen</li><li><b>Voice and choice</b> in their own learning</li><li><b>Events and challenges</b> that build adaptability and creativity</li></ul>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap split">
+    <div>
+      <h2>Sports and fitness</h2>
+      <p>Physical education builds fitness, teamwork and discipline. Sessions cover strength, endurance and flexibility training alongside coached games.</p>
+      <div class="pills"><span>Athletics</span><span>Basketball</span><span>Futsal</span><span>Table tennis</span><span>Gymnastics</span></div>
+    </div>
+    <div class="photo" style="aspect-ratio:3/2"><img src="img/sportsday.jpg" alt="TLS students playing a team game on the field"></div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <div class="split">
+      <div><h2>Trips and the world outside</h2><p>Regular excursions and field trips connect classroom learning to real places and people, from nature trips to visits and community projects. Guest speakers, field studies and community service bring the world into school too.</p></div>
+      <div class="photo" style="aspect-ratio:16/9"><img src="img/trip.jpg" alt="TLS students together on a school trip" loading="lazy"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= ADMISSIONS ================= -->
+<section class="page" data-page="admissions" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">Admissions 2027–28</div>
+    <h1>Join The Lab School</h1>
+    <p class="lead">At The Lab School, we set out to provide an enriching education that builds creativity, independence and mastery. Our admissions process is clear and fair, from Pre-Level-I (Grade 5) through to A Levels.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="btn gold" href="#apply">Send an admission query</a></div>
+    </div>
+    <figure class="phfig"><img src="img/presenter.jpg" alt="A TLS student presenting his work"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Who can apply</h2>
+      <p style="font-size:19px"><b>Applicants must have completed 9 years of age or completed Grade IV (either one).</b></p>
+      <p>We look for students eager to take part in their own education, and parents committed to helping their sons become lifelong learners.</p>
+      <h3 style="margin-top:20px">Special policy for Huffaz</h3>
+      <p>Students who have completed Hifz-ul-Quran, with valid certification, receive a <b>1-year age relaxation</b> for any level from Pre-Level-I to O-I.</p>
+      <p class="note" style="margin-top:14px">We currently offer classes from Middle School onwards, for boys only.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">Age guide (as of 1 August)</h3>
+      <div class="scroll"><table class="ages">
+        <thead><tr><th>Level</th><th>Grade</th><th>Age</th></tr></thead>
+        <tbody>
+          <tr><td>Pre-Level-I</td><td>Grade 5</td><td>9–10</td></tr>
+          <tr><td>Level-I</td><td>Grade 6</td><td>10–11</td></tr>
+          <tr><td>Level-II</td><td>Grade 7</td><td>11–12</td></tr>
+          <tr><td>Level-III</td><td>Grade 8</td><td>12–13</td></tr>
+          <tr><td>O-I</td><td>Grade 9</td><td>13–14</td></tr>
+          <tr><td>AS Level</td><td>After O Levels</td><td>–</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>How to apply</h2>
+      <p>Five clear steps, from orientation to an offer letter.</p>
+      <div class="card tint" style="border:0;margin-top:16px">
+        <h3>Fees</h3>
+        <p>We share the fee structure directly with families. Send an admission query or WhatsApp us and the admissions team will share it with you.</p>
+        <a class="btn plum" href="#apply" style="margin-top:6px">Send an admission query</a>
+      </div>
+    </div>
+    <ol class="steps" style="margin-top:0">
+      <li><div><h4>Attend an orientation</h4><p>Online or in person, to understand the TLS model, goals and values. Essential for parents and applicants. Admissions open once a year.</p></div></li>
+      <li><div><h4>Submit the Admission Request Form</h4><p>Hand it to the Admissions Office before the test, with:</p><ul><li>Applicant's NADRA birth certificate, Form B, NICOP or CNIC</li><li>Valid CNIC copies of both parents or guardian</li><li>Last progress report</li><li>Last school leaving certificate</li><li>Two passport-size photographs</li></ul></div></li>
+      <li><div><h4>Admission test and interview</h4><p>Tests English, Mathematics and Urdu at the level applied for. An interview may follow the same day or later.</p></div></li>
+      <li><div><h4>Parent interview</h4><p>Parents and applicant meet school management to discuss fit with the school's philosophy.</p></div></li>
+      <li><div><h4>Admission offer</h4><p>Within two working days, the Admissions Team shares the decision. Successful families receive an offer letter by email.</p></div></li>
+    </ol>
+  </div></div>
+
+  <div class="band tint"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Admission policy</h2>
+      <p>TLS follows an inclusive, merit-based policy. We assess each applicant through academic evaluation and interviews with the student and parents. Seats are limited so each student gets individual attention, and the school's management makes the final decision.</p>
+      <p>By applying, parents agree to the admissions terms. Incomplete or incorrect documents may lead to an application being declined.</p>
+    </div>
+    <div>
+      <h2>Frequently asked questions</h2>
+      <div id="faq"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= CAREERS ================= -->
+<section class="page" data-page="careers" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">Careers</div>
+    <h1>Teach the way you always wanted to</h1>
+    <p class="lead">At TLS, teachers are mentors, subject experts and project designers. If you believe every child can master what they learn, we would like to hear from you.</p>
+    </div>
+    <figure class="phfig"><img src="img/library.jpg" alt="A TLS teacher and student working through a book together"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div>
+      <h2>Working at TLS</h2>
+      <ul class="ticks cols2">
+        <li><b>Mentor.</b> Meet students one-on-one to set goals, check progress and give honest feedback.</li>
+        <li><b>Subject expert.</b> Keep growing in your field through professional development.</li>
+        <li><b>Curator and tutor.</b> Gather the best resources and teach small groups and individuals.</li>
+        <li><b>Project designer.</b> Create real-world projects with colleagues and students.</li>
+        <li><b>Assessor.</b> Use evidence of each student's work to guide his next step.</li>
+        <li><b>Researcher.</b> Try new practices, share what works and keep learning yourself.</li>
+      </ul>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <h2>Apply to TLS</h2>
+    <p class="lead" style="margin-bottom:20px">Your application and CV go straight to our HR team.</p>
+    <!-- DEVELOPER NOTE: careers form submissions and CVs -> careers@thelabschool.pk -->
+    <form id="careerForm" class="card" data-route="careers@thelabschool.pk">
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="f"><label for="c-name">Full name</label><input id="c-name" required autocomplete="name"></div>
+      <div class="f"><label for="c-phone">Contact number</label><input id="c-phone" type="tel" required autocomplete="tel"></div>
+      <div class="f"><label for="c-email">Email address</label><input id="c-email" type="email" required autocomplete="email"></div>
+      <div class="f"><label for="c-role">I am applying for</label><select id="c-role" required><option value="">Choose a role</option><option>Administration</option><option>Science Faculty</option><option>Urdu Faculty</option><option>English Faculty</option><option>STEM Faculty</option><option>Mathematics Faculty</option><option>Teacher Assistant</option><option>Internee</option><option>Advisor</option><option>Accounts</option><option>Lab Assistant</option><option>Librarian</option><option>Tech Support</option><option>Human Resources</option></select></div>
+      <div class="f full"><label for="c-cv">Upload your CV (PDF or Word)</label><input id="c-cv" type="file" accept=".pdf,.doc,.docx"></div>
+      <div class="f full"><label for="c-about">Tell us about yourself and why you want to join TLS</label><textarea id="c-about" required minlength="100" placeholder="At least 100 characters"></textarea><small class="count" id="c-count">0 / 100 characters minimum</small></div>
+      <div class="f full"><button class="btn plum" type="submit" style="align-self:flex-start">Submit application</button></div>
+    </form>
+  </div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" data-page="contact" hidden>
+  <div class="band pagehead"><div class="wrap">
+    <div class="phtxt">
+    <div class="crumb">Contact</div>
+    <h1>Get in touch</h1>
+    <p class="lead">Questions about admissions, feedback or working together. Choose a subject and we'll route it to the right team.</p>
+    </div>
+    <figure class="phfig"><img src="img/outdoor.jpg" alt="TLS students together on the sports court"></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap contactgrid">
+    <!-- DEVELOPER NOTE (not shown to visitors): route each subject to its inbox.
+         Admission Query (with birth certificate attachment) -> admissions@thelabschool.pk
+         Feedback / suggestions -> admin@thelabschool.pk
+         Proposals and collaborations -> admin@thelabschool.pk
+         Careers form (with CV) -> careers@thelabschool.pk -->
+    <form id="contactForm" class="card">
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="f"><label for="k-name">Full name</label><input id="k-name" required autocomplete="name"></div>
+      <div class="f"><label for="k-occ">Occupation (optional)</label><input id="k-occ"></div>
+      <div class="f"><label for="k-phone">Contact number</label><input id="k-phone" type="tel" required autocomplete="tel"></div>
+      <div class="f"><label for="k-email">Email address</label><input id="k-email" type="email" required autocomplete="email"></div>
+      <div class="f full"><label for="k-subject">Subject</label>
+        <select id="k-subject" required>
+          <option value="admission" data-route="admissions@thelabschool.pk">Admission Query</option>
+          <option value="feedback" data-route="admin@thelabschool.pk">Feedback / suggestions</option>
+          <option value="proposal" data-route="admin@thelabschool.pk">Proposals and collaborations</option>
+        </select></div>
+      <fieldset id="childFields"><legend>About the student</legend>
+        <div class="f"><label for="k-child">Name of student</label><input id="k-child"></div>
+        <div class="f"><label for="k-dob">Date of birth</label><input id="k-dob" type="date"></div>
+        <div class="f"><label for="k-grade">Level interested in</label><select id="k-grade"><option>Pre-Level-I (Grade 5)</option><option>Level-I (Grade 6)</option><option>Level-II (Grade 7)</option><option>Level-III (Grade 8)</option><option>O-I (Grade 9)</option><option>AS Level</option></select></div>
+        <div class="f"><label for="k-last">Last class attended</label><input id="k-last"></div>
+        <div class="f"><label for="k-school">Last school attended</label><input id="k-school"></div>
+        <div class="f full" id="bcField"><label for="k-bc">Attach birth certificate (PDF or photo)</label><input id="k-bc" type="file" accept=".pdf,image/*"></div>
+        <div class="f"><span style="font-weight:700;font-size:15px">Is the child a Hafiz?</span><div class="radio"><label><input type="radio" name="hafiz" value="yes"> Yes</label><label><input type="radio" name="hafiz" value="no" checked> No</label></div></div>
+      </fieldset>
+      <div class="f full"><label for="k-msg">Message</label><textarea id="k-msg" placeholder="Anything you'd like us to know"></textarea></div>
+      <div class="f full"><button class="btn plum" type="submit" style="align-self:flex-start">Send message</button></div>
+    </form>
+    <div class="info card tint" style="border:0">
+      <dl>
+        <div><dt>Address</dt><dd>D-51, Block N, North Nazimabad, Karachi, Pakistan<br><a href="https://maps.app.goo.gl/KWwpNGMzGJ97AuSr8" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/923411857857">+92 341 1857857</a></dd></div>
+        <div><dt>Landline</dt><dd><a href="tel:+922136679988">021 3667 9988</a></dd></div>
+        <div><dt>Office hours</dt><dd>Monday to Friday, 8:00 am – 3:30 pm</dd></div>
+        <div><dt>School hours</dt><dd>Mon–Thu 7:45 am – 2:00 pm<br>Fri 7:45 am – 12:00 pm</dd></div>
+      </dl>
+      <a class="mapcard" href="https://maps.app.goo.gl/KWwpNGMzGJ97AuSr8" target="_blank" rel="noopener" aria-label="Open The Lab School location in Google Maps"><span class="pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span><b>The Lab School</b><span>D-51, Block N, North Nazimabad · Tap for directions</span></a>
+    </div>
+  </div></div>
+</section>
+<section class="page" data-page="change-password" data-admin hidden>
+  <div class="band"><div class="wrap" style="max-width:560px">
+    <span class="crumb" style="display:inline-block;font:600 13px/1.2 Lexend,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--plumhead);background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:14px">Admin</span>
+    <h1 style="color:var(--plumhead)">Change password</h1>
+    <form id="pwForm" class="pwform" novalidate autocomplete="off">
+      <label>Username<input id="pwUser" type="email" autocomplete="username" required></label>
+      <label>Current password<input id="pwCur" type="password" autocomplete="current-password" required></label>
+      <label>New password<input id="pwNew" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label>
+      <label>Confirm new password<input id="pwNew2" type="password" autocomplete="new-password" required></label>
+      <p id="pwMsg" class="pwmsg" role="status" aria-live="polite"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn plum" type="submit">Change password</button><a class="btn line" href="#home" style="color:var(--plum)">Back to site</a></div>
+    </form>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <span class="chip" style="background:#fff;border-radius:12px;padding:6px 10px;display:inline-block"><img src="img/logo.png" alt="The Lab School logo" style="height:64px;width:auto"></span>
+      <p style="font-size:15.5px;margin-top:14px">A research based institution that strives to produce holistically-developed, critical and creative thinkers to lead in every aspect of life.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#learning">Learning model</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#life">Life at TLS</a></li><li><a href="#careers">Careers</a></li></ul></div>
+    <div><h4>Admissions</h4><ul><li><a href="#admissions">How to apply</a></li><li><a href="#apply">Admission query</a></li><li><a href="#admissions">FAQs</a></li></ul></div>
+    <div><h4>Visit us</h4><ul><li><a href="https://maps.app.goo.gl/KWwpNGMzGJ97AuSr8" target="_blank" rel="noopener">D-51, Block N, North Nazimabad, Karachi</a></li><li><a href="https://wa.me/923411857857">WhatsApp +92 341 1857857</a></li><li><a href="tel:+922136679988">021 3667 9988</a></li><li>Office: Mon–Fri, 8:00 am – 3:30 pm</li></ul></div>
+  </div>
+  <div class="fbot">
+    <span class="camb"><img src="img/cambridge.png" alt="Cambridge Assessment International Education logo"></span>
+    <span><a href="https://www.facebook.com/thelabschool.pk" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/tls_thelabschool" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/the-lab-school-pk/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@TheLabSchool" target="_blank" rel="noopener">YouTube</a></span>
+    <span>© The Lab School</span>
+  </div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/923411857857" aria-label="WhatsApp The Lab School"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>WhatsApp</span></a>
+
+<div class="loginmodal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lgTitle" hidden><div class="lgbox">
+  <button type="button" class="lgx" id="lgClose" aria-label="Close">×</button>
+  <h2 id="lgTitle">Admin sign in</h2>
+  <form id="loginForm" class="pwform" autocomplete="on">
+    <label>Username<input id="lgUser" type="email" autocomplete="username" required></label>
+    <label>Password<input id="lgPass" type="password" autocomplete="current-password" required></label>
+    <p id="lgErr" class="pwmsg bad" role="alert"></p>
+    <button class="btn plum" id="lgGo" type="submit" style="width:100%;justify-content:center">Sign in</button>
+  </form>
+  <div id="lgGoogle" hidden><p class="lgor">or</p><div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div></div>
+</div></div>
+<script>
+/* ===== BACKEND: Google Apps Script web app (see Code.gs + SETUP) =====
+   Paste the Web app URL (ends with /exec) below. Works from any hosting platform. */
+const SHEETS_API='https://script.google.com/macros/s/AKfycbwyhXBjY-gILUTNYGfKXwlLChpmB8InDGKl38cVPJO16XcqOhf_ZV4ZT4ygicIv9tR_/exec';
+const SHEETS_READY=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SHEETS_API);
+const TOKEN_KEY='tls_admin_token';
+async function sheetsCall(action,body){
+  if(!SHEETS_READY)throw Object.assign(new Error('No server connected'),{noapi:true});
+  const b=Object.assign({},body||{},{action:action});
+  if(!b.token){try{b.token=sessionStorage.getItem(TOKEN_KEY)||''}catch(e){}}
+  // plain-text body = "simple" request, so the browser sends no CORS pre-check
+  const r=await fetch(SHEETS_API,{method:'POST',body:JSON.stringify(b),redirect:'follow'});
+  const j=await r.json();
+  if('token' in j){try{j.token?sessionStorage.setItem(TOKEN_KEY,j.token):sessionStorage.removeItem(TOKEN_KEY)}catch(e){}}
+  if(!j.ok)throw Object.assign(new Error(j.error||'Error'),{status:j.status||500});
+  return j}
+function fileToB64(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res({name:f.name||'file',type:f.type||'',data:String(fr.result).split(',')[1]});fr.onerror=()=>rej(new Error('could not read the file'));fr.readAsDataURL(f)})}
+{
+const levels=[["Pre-Level-I","Grade 5 · age 9–10","#5472b7"],["Level-I","Grade 6 · age 10–11","#6da148","#23141f"],["Level-II","Grade 7 · age 11–12","#ebbd27","#5a1347"],["Level-III","Grade 8 · age 12–13","#ea3f37","#23141f"],["O Levels","O-I from age 13","#8a2377"],["A Levels","After O Levels","#5a1347"]];
+document.getElementById('path').innerHTML=levels.map((l,i)=>`<div class="step" style="background:${l[2]};color:${l[3]||'#fff'};height:${38+i*12}%">${i?'<i>80% ✓</i>':''}<b>${l[0]}</b><span>${l[1]}</span></div>`).join('').replace('<div class="step"','<div class="step"');
+// gate badges sit between steps: move each to the left edge of its step
+document.querySelectorAll('.step i').forEach(e=>{e.style.left='-22px';e.style.right='auto'});
+
+/*day removed*/const _day=[["7:45 – 8:00 am","Physical exercise"],["8:00 – 8:15 am","Goal setting and reading"],["8:15 – 10:30 am","Personalized learning, seminars and one-on-ones"],["10:30 – 11:00 am","Lunch and free play"],["11:00 am – 1:15 pm","Personalized learning, seminars and one-on-ones"],["1:15 – 2:00 pm","Ablution, Namaz, and ethics and values session"]];
+
+const grad=[["Strong character","Conscientious, curious, perseverant, self-aware and socially intelligent."],["Clear thinking","Communication, inquiry, analysis, reasoning and handling complexity."],["Part of the Ummah","Feels connected to Muslims everywhere, whatever their nation or language, and cares when they suffer."],["Creative confidence","Turns ideas into solutions through design, engineering and the arts."],["A sense of purpose","Discovers and develops a talent or passion, shown in his portfolio."],["Independence and leadership","Sets meaningful goals, meets them and holds himself accountable, and leads others to do the same."]];
+document.getElementById('grad').innerHTML=grad.map(g=>`<div><h3 style="color:var(--plumhead)">${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+
+const board=[["Dr Zeeshan Ahmed","Vice Chancellor, Al-Ghazali University","A leading management educationist with over 25 years in teaching, consulting and research. He has held senior roles at LUMS, IBA Karachi and KSBL, where he was Rector and Dean. PhD in Finance (Mississippi State University), CFA. He works on curriculum that develops character rooted in the Seerah.","adv-zeeshan.jpg"],["Azim ul Haq","VP Marketing, Zenitel (Norway)","Former Director Digital Products at Telenor Digital. Over 20 years in marketing leadership across 13 markets, including launching two telecom start-ups. MBA (Southeastern University, Washington DC); Strategic Branding, London Business School.","adv-azim.jpg"],["Yameenuddin Ahmed","CEO and VP Global Trainings, Timelenders","With Timelenders since 2004, he has helped thousands of people and hundreds of organisations build vision, character and productivity, and works closely with families and young people. Author-in-progress of Changing Personal Productivity Paradigms.","adv-yameen.jpg"],["Sultan Hamdani","Founder and Partner, MaisonConsulting.com","A business process consultant with over 20 years in ERP and enterprise systems. His firm, founded in 2004, serves clients in 80 countries across the Middle East and Africa. MBA and BBA (Hons), Institute of Business Management.","adv-sultan.jpg"],["Saad Rehman Shah","Software engineer","MS Computer Science, North Carolina State University; BSc, LUMS. Former research engineer at Tellabs, with interests in psychology, philosophy and design. Current role to confirm."]];
+document.getElementById('board').innerHTML=board.map(b=>`<div class="card person">${b[3]?`<img class="av" src="img/${b[3]}" alt="${b[0]}" loading="lazy">`:'<div class="ph">Photo</div>'}<div><h3>${b[0]}</h3><div class="role">${b[1]}</div><p style="margin:.3em 0 0">${b[2]}</p></div></div>`).join('');
+
+const fac=[["Library","Fiction, non-fiction, reference books, periodicals and digital resources, with spaces for quiet study and group discussion.","library2.jpg"],["Science Lab","Hands-on biology, chemistry and physics with modern equipment and strict safety rules.","sciencelab2.jpg"],["Maker Space","Carpentry and hands-on builds: students design, make and test their own ideas.","makerspace.jpg"],["STEM Lab","Robotics kits, coding tools and a 3D printer for designing and prototyping.","robotics.jpg"],["Computer Lab","Computers and software for coding, digital design and research.","computerlab.jpg"],["Learning Halls","Flexible halls with audio-visual equipment for seminars, exhibitions and parent sessions.","parentsession.jpg"],["Flexible-seating classrooms","Instead of rows of desks, students choose the seating and workspace that helps them learn best.",""],["Quiet Room","A calm space for focused, independent work.",""],["Basketball Court","A covered court for coaching, games and sports-day events.","court.jpg"],["Futsal Court","Fast, small-sided football for footwork, teamwork and tactics.",""],["Indoor Sports Area","Table tennis and more, whatever the weather.",""],["Board Games","Scrabble and strategy games for vocabulary, logic and friendly competition.",""]];
+document.getElementById('fac').innerHTML=fac.map(f=>`<div class="card">${f[2]?`<div class="photo"><img src="img/${f[2]}" alt="${f[0]} at The Lab School" loading="lazy"></div>`:`<div class="ph">Photo needed<small>Placeholder: ${f[0]}</small></div>`}<div class="body"><h3>${f[0]}</h3><p style="margin:.4em 0 0">${f[1]}</p></div></div>`).join('');
+
+const faq=[["What is the age requirement?","Applicants must have completed 9 years of age or completed Grade IV (either one). See the age guide above for each level. Huffaz receive a 1-year age relaxation."],["Is there an entrance assessment?","Yes. It checks the child's level and readiness in English, Mathematics and Urdu for the level he is applying to."],["Which board do you follow?","The Lab School follows the Cambridge International (CAIE) curriculum. Our students sit Cambridge O Level and A Level examinations, administered in Pakistan by the British Council."],["How do I get the fee structure?","Send an Admission Query through the contact form, or WhatsApp us on +92 341 1857857, and the admissions team will share it with you."],["What are the school timings?","Monday to Thursday 7:45 am to 2:00 pm, and Friday 7:45 am to 12:00 pm. The office is open Monday to Friday, 8:00 am to 3:30 pm."],["When can my child sit the admission test?","After your enquiry we send initial information. Once you share your child's details and birth certificate, we send test guidelines and sample papers."],["How do we book a test date?","Review the guidelines and sample papers, then request a date. We confirm with an assessment slip and the list of documents to bring."],["Do you provide transport?","We don't run our own transport, but we can refer you to drivers who serve the school."]];
+document.getElementById('faq').innerHTML=faq.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+// forms
+const subj=document.getElementById('k-subject'),child=document.getElementById('childFields'),bc=document.getElementById('bcField');
+const syncSubj=()=>{child.hidden=subj.value!=='admission';bc.hidden=subj.value!=='admission'};
+subj.addEventListener('change',syncSubj);
+const MAXMB=8;
+function wireForm(form,action,collect,okMsg){form.addEventListener('submit',async e=>{e.preventDefault();
+  let n=form.querySelector('.sent');if(!n){n=document.createElement('div');n.className='sent';n.setAttribute('role','status');form.appendChild(n)}
+  const btn=form.querySelector('button[type=submit]');
+  if(!SHEETS_READY){n.textContent='Prototype only: the form is not connected yet. Nothing was sent.';return}
+  try{const data=await collect();
+    const f=data._file;delete data._file;
+    if(f){if(f.size>MAXMB*1024*1024)throw new Error('The file is larger than '+MAXMB+' MB.');data.file=await fileToB64(f)}
+    data.website=(form.querySelector('[name=website]')||{}).value||'';
+    btn.disabled=true;n.textContent='Sending…';
+    const j=await sheetsCall(action,data);
+    form.reset();if(form.id==='contactForm')syncSubj();
+    n.textContent=okMsg+' Your reference number is '+j.ref+'.'}
+  catch(err){n.textContent='Could not send: '+err.message}
+  finally{btn.disabled=false}})}
+const v=id=>(document.getElementById(id).value||'').trim();
+wireForm(document.getElementById('contactForm'),'contact',async()=>{const adm=subj.value==='admission';return{
+  subject:subj.value,name:v('k-name'),occupation:v('k-occ'),phone:v('k-phone'),email:v('k-email'),message:v('k-msg'),
+  student:adm?v('k-child'):'',dob:adm?v('k-dob'):'',level:adm?v('k-grade'):'',lastClass:adm?v('k-last'):'',lastSchool:adm?v('k-school'):'',
+  hafiz:adm?((document.querySelector('input[name=hafiz]:checked')||{}).value||'no'):'',
+  _file:adm?document.getElementById('k-bc').files[0]:null}},'Thank you. Your message has reached our team and a confirmation email is on its way.');
+wireForm(document.getElementById('careerForm'),'career',async()=>{const about=v('c-about');
+  if(about.length<100)throw new Error('Please write at least 100 characters about yourself.');
+  return{name:v('c-name'),phone:v('c-phone'),email:v('c-email'),role:v('c-role'),about:about,_file:document.getElementById('c-cv').files[0]}},
+  'Thank you for applying. Our HR team has received your application.');
+
+// router
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav.main a')];
+const nav=document.getElementById('mainNav'),mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+function route(){
+  let h=(location.hash||'#home').slice(1);let sel=null;
+  if(h==='fees'||h==='apply'||h==='visit'){h='contact';sel='admission'}
+  if(!pages.some(p=>p.dataset.page===h))h='home';
+  pages.forEach(p=>p.hidden=p.dataset.page!==h);
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h&&!a.classList.contains('cta')));
+  if(sel){subj.value=sel}
+  syncSubj();
+  nav.classList.remove('open');mb.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+  if(sel){const f=document.getElementById('k-name');try{f.focus({preventScroll:true})}catch(e){}}
+}
+addEventListener('hashchange',route);route();
+}
+
+/* motion: scroll reveal + header shadow */
+(function(){
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const hdr=document.querySelector('header');
+ addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>8),{passive:true});
+ if(rm||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ function arm(){
+  const pg=document.querySelector('.page:not([hidden])');if(!pg)return;
+  pg.querySelectorAll('.band h2,.band .lead,.card,.photo,.facts>div,.ticks li,table,.step').forEach((el,i)=>{
+   if(el.closest('.hero')||el.classList.contains('in'))return;
+   const r=el.getBoundingClientRect(); if(r.top<innerHeight*0.9)return; // already on screen: leave visible
+   el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+ }
+ addEventListener('hashchange',()=>setTimeout(arm,30));setTimeout(arm,30);
+})();
+
+/* v9: mastery meter + steps animation, careers character counter */
+(function(){
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ol=document.querySelector('.steps.mastery'),meter=document.querySelector('.meter'),num=document.querySelector('.mnum');
+ function count(){if(num.dataset.done)return;num.dataset.done=1;if(rm){num.textContent='80%';return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600);num.textContent=Math.round(80*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)})(t0)}
+ if(rm||!('IntersectionObserver' in window)){meter.classList.add('go');ol.classList.add('go');num.textContent='80%'}
+ else{document.documentElement.classList.add('js-anim');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');if(e.target===meter)count();io.unobserve(e.target)}}),{threshold:.25});
+  io.observe(ol);io.observe(meter);}
+ const ta=document.getElementById('c-about'),c=document.getElementById('c-count');
+ ta.addEventListener('input',()=>{const n=ta.value.trim().length;c.textContent=n+' / 100 characters minimum';c.classList.toggle('ok',n>=100)});
+})();
+
+/* ===== v14: hidden admin login + admin editing =====
+   There is no visible sign-in. Tapping the Cambridge badge in the footer 6 times opens the
+   admin login (username + password; Google sign-in too once GOOGLE_CLIENT_ID is set).
+   With the server (server.js) the password is checked on the server and stored only as a
+   scrypt hash in data/admin.json; every save is re-checked there.
+   PROTO_PW_HASH is used ONLY in the claude.ai preview where no server exists. The build for
+   the real site (tls-website.zip) blanks it, so the live page carries no password data. */
+const GOOGLE_CLIENT_ID='YOUR_CLIENT_ID.apps.googleusercontent.com';
+const ADMIN_EMAILS=['admin@thelabschool.pk'];
+const PROTO_PW_HASH=''; /*PROTO_HASH: blank on the live site, the password is checked by the Apps Script backend*/
+function isAdmin(email){return !!email&&ADMIN_EMAILS.map(e=>e.trim().toLowerCase()).includes(String(email).trim().toLowerCase())}
+(function(){
+ const configured=!/^YOUR_CLIENT_ID/.test(GOOGLE_CLIENT_ID);
+ const $=id=>document.getElementById(id);
+ const modal=$('loginModal'),bar=$('adminBar'),hdr=document.querySelector('header');
+ const USER_KEY='tls_user',PREVIEW_KEY='tls_content_preview',PW_KEY='tls_proto_pw';
+ let user=null,backend=false,content={text:{},img:{}},editing=false,dirty={text:{},img:{}};
+ const store={get(s,k){try{return JSON.parse(s.getItem(k)||'null')}catch(e){return null}},set(s,k,v){try{v==null?s.removeItem(k):s.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+ /* --- only bold, italic, line breaks and links survive in edited text --- */
+ const OK={B:1,STRONG:1,I:1,EM:1,A:1,BR:1};
+ function clean(html){const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html').body.firstChild;
+  (function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);if(!OK[c.tagName])c.replaceWith(...c.childNodes);
+   else [...c.attributes].forEach(a=>{if(!(c.tagName==='A'&&a.name==='href'&&/^(https?:|mailto:|tel:|#)/i.test(a.value.trim())))c.removeAttribute(a.name)})}
+   else if(c.nodeType!==3)c.remove()})})(d);return d.innerHTML.trim()}
+ const okImg=u=>typeof u==='string'&&(/^(img\/[\w-]+\.(jpe?g|png)|data:image\/(jpeg|png|webp);base64,)/i.test(u)||/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{20,80}$/.test(u));
+
+ /* --- every editable text and image gets a stable key, e.g. "about:12" or "home:img3" --- */
+ const TXT='h1,h2,h3,h4,p,li,summary,figcaption,td,th,dt,dd,.sig,.crumb';
+ let txtEls={},imgEls={},origT={},origI={};
+ function keyAll(){const scopes=[...document.querySelectorAll('.page[data-page]:not([data-admin])')].map(p=>[p.dataset.page,p]);
+  const f=document.querySelector('footer');if(f)scopes.push(['footer',f]);
+  scopes.forEach(([name,root])=>{let i=0,j=0;
+   root.querySelectorAll(TXT).forEach(el=>{if(el.closest('form,.meter,.mtxt'))return;if(el.querySelector(TXT+',input,select,textarea,svg,img'))return;
+    const k=name+':'+(i++);el.dataset.ek=k;txtEls[k]=el;origT[k]=el.innerHTML});
+   root.querySelectorAll('img').forEach(el=>{if(el.closest('.camb'))return;const k=name+':img'+(j++);el.dataset.ik=k;imgEls[k]=el;origI[k]=el.getAttribute('src')})})}
+ function apply(c){for(const k in c.text||{}){const el=txtEls[k];if(el&&typeof c.text[k]==='string')el.innerHTML=clean(c.text[k])}
+  for(const k in c.img||{}){const el=imgEls[k];if(el&&okImg(c.img[k]))el.src=c.img[k]}}
+ function resetAll(){for(const k in txtEls)txtEls[k].innerHTML=origT[k];for(const k in imgEls)imgEls[k].src=origI[k];apply(content)}
+
+ async function api(path,opt={}){const m=(opt.method||'GET').toUpperCase();
+  const action=path.replace(/\//g,'_')+(m==='PUT'?'_save':'');
+  return sheetsCall(action,opt.body?JSON.parse(opt.body):{})}
+ async function sha(u,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tls-proto-v1:'+u.trim().toLowerCase()+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ const protoHash=()=>store.get(localStorage,PW_KEY)||PROTO_PW_HASH;
+
+ const admin=()=>!!user&&(backend?!!user.isAdmin:isAdmin(user.email));
+ function setUser(u){user=u;if(!backend)store.set(sessionStorage,USER_KEY,u);if(!admin()){if(editing)setEdit(false);adminPh(false)}render();guard()}
+ async function signOut(){if(dirty.n&&!confirm('You have unsaved changes. Discard them?'))return;if(backend){try{await api('auth/logout',{method:'POST'})}catch(e){}}
+  if(configured&&window.google&&google.accounts)google.accounts.id.disableAutoSelect();
+  if(editing)setEdit(false);dirty={text:{},img:{}};resetAll();setUser(null)}
+ function render(){const a=admin();bar.hidden=!a;$('adminWho').textContent=a?user.email:'';$('admUndo').hidden=!backend;bar.style.top=hdr.offsetHeight+'px'}
+
+ /* --- hidden login: 6 quick taps on the Cambridge badge --- */
+ let taps=0,tapT=0;
+ const badge=document.querySelector('footer .camb');
+ if(badge)badge.addEventListener('click',()=>{const now=Date.now();taps=now-tapT<1500?taps+1:1;tapT=now;if(taps>=6){taps=0;admin()?(location.hash='change-password'):openLogin()}});
+ function openLogin(){modal.hidden=false;$('lgErr').textContent='';$('lgUser').value='';$('lgPass').value='';setTimeout(()=>$('lgUser').focus(),30);
+  const g=$('lgGoogle');g.hidden=!configured;if(configured&&window.google&&google.accounts&&google.accounts.id)google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:260})}
+ function closeLogin(){modal.hidden=true}
+ $('lgClose').onclick=closeLogin;
+ modal.addEventListener('click',e=>{if(e.target===modal)closeLogin()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeLogin()});
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('lgUser').value.trim(),p=$('lgPass').value,err=$('lgErr');err.textContent='';
+  if(!u||!p){err.textContent='Enter your username and password.';return}
+  $('lgGo').disabled=true;
+  try{if(backend)setUser((await api('auth/login',{method:'POST',body:JSON.stringify({username:u,password:p})})).user);
+   else{if(!PROTO_PW_HASH)throw new Error('the website could not reach the Google Sheet backend. Check SHEETS_API and the Apps Script deployment.');if(!isAdmin(u)||await sha(u,p)!==protoHash())throw Object.assign(new Error(),{status:401});setUser({email:u.toLowerCase(),name:'Admin'})}
+   closeLogin()}
+  catch(e2){err.textContent=e2.status===429?'Too many attempts. Please wait 15 minutes and try again.':e2.status===401?'Incorrect username or password.':'Could not sign in: '+e2.message}
+  finally{$('lgGo').disabled=false;$('lgPass').value=''}});
+ async function onCredential(r){try{
+   if(!backend)throw new Error('Google sign-in needs the website server');
+   setUser((await api('auth/google',{method:'POST',body:JSON.stringify({credential:r.credential})})).user);closeLogin()}
+  catch(e){$('lgErr').textContent='Google sign-in failed: '+e.message}}
+
+ /* --- change password page (admin only) --- */
+ function guard(){if(location.hash==='#change-password'&&!admin()){location.hash='home'}}
+ addEventListener('hashchange',guard);
+ $('pwForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('pwMsg'),u=$('pwUser').value.trim(),cur=$('pwCur').value,n1=$('pwNew').value,n2=$('pwNew2').value;
+  m.className='pwmsg';const fail=t=>{m.textContent=t;m.classList.add('bad')};
+  if(!u||!cur||!n1||!n2)return fail('Please fill in all four boxes.');
+  if(n1.length<8)return fail('The new password must be at least 8 characters.');
+  if(n1!==n2)return fail('The new passwords do not match.');
+  if(n1===cur)return fail('The new password must be different from the current one.');
+  try{if(backend)await api('auth/password',{method:'POST',body:JSON.stringify({username:u,current:cur,password:n1,confirm:n2})});
+   else{if(!isAdmin(u)||await sha(u,cur)!==protoHash())throw Object.assign(new Error(),{status:401});if(!store.set(localStorage,PW_KEY,await sha(u,n1)))throw new Error('this browser blocked saving')}
+   e.target.reset();m.textContent=backend?'Password changed. Use the new password next time you sign in.':'Password changed (preview: only in this browser).';m.classList.add('good')}
+  catch(e2){fail(e2.status===401||e2.status===403?'The username or current password is incorrect.':e2.status===429?'Too many attempts. Please wait 15 minutes.':'Could not change the password: '+e2.message)}});
+
+ /* --- admin: edit text and photos in place --- */
+ const msg=t=>{$('admMsg').textContent=t};
+ function status(){const n=Object.keys(dirty.text).length+Object.keys(dirty.img).length;dirty.n=n;
+  $('admSave').textContent=n?`Save changes (${n})`:'Save changes';$('admSave').disabled=!n;$('admDiscard').hidden=!n}
+ function setEdit(on){editing=on;document.documentElement.classList.toggle('editing',on);
+  const b=$('admEdit');b.setAttribute('aria-pressed',on);b.textContent=on?'Stop editing':'Edit page';
+  for(const k in txtEls){const el=txtEls[k];if(on){el.contentEditable='true';el.spellcheck=true}else el.removeAttribute('contenteditable')}
+  if(on){document.querySelectorAll('.page details').forEach(d=>d.open=true);msg('Click any text to change it. Click a photo to replace it.')}else if(!dirty.n)msg('');
+  status()}
+ document.addEventListener('input',e=>{const el=editing&&e.target.closest&&e.target.closest('[data-ek]');if(el){dirty.text[el.dataset.ek]=1;status()}});
+ document.addEventListener('keydown',e=>{const el=editing&&e.target.closest&&e.target.closest('[data-ek]');if(el&&e.key==='Enter'){e.preventDefault();if(e.shiftKey)document.execCommand('insertLineBreak')}});
+ document.addEventListener('paste',e=>{const el=editing&&e.target.closest&&e.target.closest('[data-ek]');if(!el)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+ document.addEventListener('click',e=>{if(!editing||e.target.closest('header,.adminbar,.loginmodal,.camb'))return;
+  const img=e.target.closest('img[data-ik]');if(img){e.preventDefault();e.stopPropagation();pickImage(img);return}
+  if(e.target.closest('.page a,.page summary,footer a'))e.preventDefault()},true);
+ function shrink(f,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('could not read the image')),'image/jpeg',.82)};
+  im.onerror=()=>rej(new Error('that file is not an image'));im.src=u})}
+ function pickImage(img){const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;msg('Uploading photo…');
+   try{const blob=await shrink(f,backend?1600:1000);let url;
+    if(backend){url=(await sheetsCall('upload',{file:await fileToB64(new File([blob],'photo.jpg',{type:'image/jpeg'}))})).url}
+    else url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+    img.src=url;dirty.img[img.dataset.ik]=url;status();msg('Photo replaced. Click Save changes to publish it.')}
+   catch(e){msg('Photo not replaced: '+(e.status===401||e.status===403?'please sign in again.':e.message))}};inp.click()}
+ async function save(){const body={text:{},img:{...dirty.img}};for(const k in dirty.text)body.text[k]=clean(txtEls[k].innerHTML);
+  msg('Saving…');$('admSave').disabled=true;
+  try{if(backend)content=await api('content',{method:'PUT',body:JSON.stringify(body)});
+   else{const next={text:{...content.text,...body.text},img:{...content.img,...body.img}};if(!store.set(localStorage,PREVIEW_KEY,next))throw new Error('this browser is out of storage space');content=next}
+   dirty={text:{},img:{}};status();msg(backend?'Saved. Visitors now see the changes.':'Saved in this browser only (prototype: no server connected yet).')}
+  catch(e){status();msg(e.status===401||e.status===403?'Your sign-in has expired. Sign in again, then save.':'Could not save: '+e.message)}}
+ $('admEdit').onclick=()=>setEdit(!editing);
+ $('admSave').onclick=save;
+ $('admDiscard').onclick=()=>{dirty={text:{},img:{}};resetAll();status();msg('Changes discarded.')};
+ $('admUndo').onclick=async()=>{if(dirty.n){msg('Save or discard your current changes first.');return}
+  try{content=await api('content/undo',{method:'POST'});resetAll();msg('Last save undone.')}catch(e){msg(e.status===404?'Nothing to undo.':'Could not undo: '+e.message)}};
+ $('admPw').onclick=()=>{if(editing)setEdit(false);location.hash='change-password'};
+ $('admOut').onclick=signOut;
+ addEventListener('beforeunload',e=>{if(dirty.n){e.preventDefault();e.returnValue=''}});
+
+ /* admin tool: highlight placeholders still to be supplied */
+ const phBtn=$('admPh'),cnt=$('admCount');
+ function adminPh(on){document.documentElement.classList.toggle('adm-ph',on);phBtn.setAttribute('aria-pressed',on);
+  const pg=document.querySelector('.page:not([hidden])'),n=pg?pg.querySelectorAll('.ph').length:0;
+  cnt.textContent=on?(n?n+' to supply here':'Nothing to supply here'):''}
+ phBtn.onclick=()=>adminPh(phBtn.getAttribute('aria-pressed')!=='true');
+ addEventListener('hashchange',()=>{if(phBtn.getAttribute('aria-pressed')==='true')setTimeout(()=>adminPh(true),30)});
+ addEventListener('resize',()=>{bar.style.top=hdr.offsetHeight+'px'},{passive:true});
+
+ (async function boot(){keyAll();
+  try{if(!SHEETS_READY)throw 0;content=await api('content');backend=true}catch(e){backend=false;content=store.get(localStorage,PREVIEW_KEY)||content}
+  content.text=content.text||{};content.img=content.img||{};apply(content);
+  if(backend){try{user=(await api('auth/me')).user||null}catch(e){}}else user=store.get(sessionStorage,USER_KEY);
+  if(configured&&backend){const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
+   sc.onload=()=>google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onCredential,auto_select:false});document.head.appendChild(sc)}
+  render();status();guard()})();
+})();
+</script>
