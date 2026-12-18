@@ -33,9 +33,13 @@ const CONFIG = {
   GOOGLE_CLIENT_ID: '',                             // optional, for "Sign in with Google"
   MAX_FILE_MB: 8,
   SESSION_HOURS: 6,
-  // Starting admin password, set automatically when you run setup().
-  // After that, change it from the website (Change password page) and clear this line.
-  INITIAL_ADMIN_PASSWORD: 'admin@1234'
+  // Starting admin password, used once by setup() / setAdminPassword().
+  // SECURITY: type it only in your own Apps Script editor, run setup(), then clear it again.
+  // Never commit a real password to GitHub (this repository is public).
+  INITIAL_ADMIN_PASSWORD: '',
+  // Anti-abuse limits for the public forms (protects your daily email quota)
+  MAX_FORMS_PER_10_MIN: 20,                         // all visitors together
+  MAX_FORMS_PER_DAY: 150
 };
 /* ================================================================= */
 
@@ -88,7 +92,7 @@ function doGet(e) {
   const a = (e && e.parameter && e.parameter.action) || '';
   try {
     if (a === 'content') return json_(Object.assign({ ok: true }, readContent_()));
-    if (a === 'status') return json_({ ok: true, version: '2026-12-15b',
+    if (a === 'status') return json_({ ok: true, version: '2026-12-18',
       passwordSet: !!PropertiesService.getScriptProperties().getProperty('ADMIN_PW'),
       adminUser: CONFIG.ADMIN_EMAILS[0] });
     return json_({ ok: true, service: CONFIG.SCHOOL_NAME + ' website API' });
@@ -457,7 +461,12 @@ function spamCheck_(b) {
   const key = 'rl_' + String(b.email || '').toLowerCase().slice(0, 100);
   const c = CacheService.getScriptCache(), n = Number(c.get(key) || 0);
   if (n >= 5) throw err_(429, 'You have sent several messages already. Please try again in an hour.');
-  c.put(key, String(n + 1), 3600);
+  // site-wide limits, so a bot changing email addresses can't flood the inboxes or use up the email quota
+  const slot = 'rg_' + Math.floor(Date.now() / 600000), g = Number(c.get(slot) || 0);
+  const day = 'rd_' + Utilities.formatDate(new Date(), 'Asia/Karachi', 'yyyyMMdd'), d = Number(c.get(day) || 0);
+  if (g >= CONFIG.MAX_FORMS_PER_10_MIN || d >= CONFIG.MAX_FORMS_PER_DAY)
+    throw err_(429, 'We are receiving a lot of messages right now. Please try again later or WhatsApp us on +92 341 1857857.');
+  c.put(key, String(n + 1), 3600); c.put(slot, String(g + 1), 900); c.put(day, String(d + 1), 21600 * 4);
 }
 function req_(v, label, max) {
   v = String(v == null ? '' : v).trim();
