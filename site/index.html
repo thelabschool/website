@@ -310,6 +310,7 @@ h2{position:relative}
 .soc{display:flex;flex-wrap:wrap;gap:8px}
 .soc a{text-decoration:none;font:600 14.5px Lexend,sans-serif;color:var(--plum);background:#fff;border:1.5px solid color-mix(in srgb,var(--plum) 30%,var(--line));padding:8px 14px;border-radius:999px;transition:background .2s,color .2s,transform .2s}
 .soc a:hover{background:var(--plum);color:#fff;transform:translateY(-2px)}
+.route{font-size:14px;color:var(--plum);font-weight:600}
 .count{font-size:13.5px;color:var(--mute);margin-top:4px}
 .count.ok{color:var(--green)}
 .mapembed{margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#f4eef2}
@@ -974,7 +975,7 @@ nav.main a{flex-shrink:0}
       <div class="f"><label for="c-role">I am applying for</label><select id="c-role" required><option value="">Choose a role</option><option>Administration</option><option>Science Faculty</option><option>Urdu Faculty</option><option>English Faculty</option><option>STEM Faculty</option><option>Mathematics Faculty</option><option>Teacher Assistant</option><option>Internee</option><option>Advisor</option><option>Accounts</option><option>Lab Assistant</option><option>Librarian</option><option>Tech Support</option><option>Human Resources</option></select></div>
       <div class="f full"><label for="c-cv">Upload your CV (PDF or Word)</label><input id="c-cv" type="file" accept=".pdf,.doc,.docx"></div>
       <div class="f full"><label for="c-about">Tell us about yourself and why you want to join TLS</label><textarea id="c-about" required minlength="100" placeholder="At least 100 characters"></textarea><small class="count" id="c-count">0 / 100 characters minimum</small></div>
-      <div class="f full"><button class="btn plum" type="submit" style="align-self:flex-start">Submit application</button></div>
+      <div class="f full"><small class="route">Your application and CV will be emailed to our HR team.</small><button class="btn plum" type="submit" style="align-self:flex-start">Submit application</button></div>
     </form>
   </div></div>
 </section>
@@ -1007,7 +1008,7 @@ nav.main a{flex-shrink:0}
           <option value="admission" data-route="admissions@thelabschool.pk">Admission Query</option>
           <option value="feedback" data-route="admin@thelabschool.pk">Feedback / suggestions</option>
           <option value="proposal" data-route="admin@thelabschool.pk">Proposals and collaborations</option>
-        </select></div>
+        </select><small class="route" id="k-route" aria-live="polite"></small></div>
       <fieldset id="childFields"><legend>About the student</legend>
         <div class="f"><label for="k-child">Name of student</label><input id="k-child"></div>
         <div class="f"><label for="k-dob">Date of birth</label><input id="k-dob" type="date"></div>
@@ -1117,7 +1118,8 @@ document.getElementById('faq').innerHTML=faq.map((q,i)=>`<details${i===0?' open'
 
 // forms
 const subj=document.getElementById('k-subject'),child=document.getElementById('childFields'),bc=document.getElementById('bcField');
-const syncSubj=()=>{child.hidden=subj.value!=='admission';bc.hidden=subj.value!=='admission'};
+const ROUTE_NAME={admission:'our Admissions team',feedback:'the School Administration',proposal:'the School Administration'};
+const syncSubj=()=>{child.hidden=subj.value!=='admission';bc.hidden=subj.value!=='admission';const r=document.getElementById('k-route');if(r)r.textContent='Your message will be emailed to '+(ROUTE_NAME[subj.value]||'our team')+'.'};
 subj.addEventListener('change',syncSubj);
 const MAXMB=8;
 function wireForm(form,action,collect,okMsg){form.addEventListener('submit',async e=>{e.preventDefault();
@@ -1132,7 +1134,7 @@ function wireForm(form,action,collect,okMsg){form.addEventListener('submit',asyn
     const j=await sheetsCall(action,data);
     form.reset();if(form.id==='contactForm')syncSubj();
     n.textContent=okMsg+' Your reference number is '+j.ref+'.'}
-  catch(err){n.textContent='Could not send: '+err.message}
+  catch(err){n.textContent=(err instanceof TypeError&&!/thelabschool\.pk$|netlify\.app$/.test(location.hostname))?'This preview cannot send forms. Please use the form on thelabschool.pk.':'Could not send: '+(err instanceof TypeError?'please check your internet connection and try again, or WhatsApp us on +92 341 1857857.':err.message)}
   finally{btn.disabled=false}})}
 const v=id=>(document.getElementById(id).value||'').trim();
 wireForm(document.getElementById('contactForm'),'contact',async()=>{const adm=subj.value==='admission';return{
