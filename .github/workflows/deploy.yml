@@ -4,6 +4,7 @@
 #   FTP_USERNAME  the FTP account
 #   FTP_PASSWORD  its password
 #   FTP_DIR       optional, the web folder on the server, default public_html/
+#   FTP_PROTOCOL  optional, ftps (default) or ftp if your host has no FTPS
 name: Deploy website
 on:
   push:
@@ -28,7 +29,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./site/
           server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
           exclude: |
