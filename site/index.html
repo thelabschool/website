@@ -1028,7 +1028,7 @@ nav.main a{flex-shrink:0}
         <div><dt>Office hours</dt><dd>Monday to Friday, 8:00 am – 3:30 pm</dd></div>
         <div><dt>School hours</dt><dd>Mon–Thu 7:45 am – 2:00 pm<br>Fri 7:45 am – 12:00 pm</dd></div>
       </dl>
-      <div class="mapembed"><iframe title="Map: The Lab School, D-51 Block N, North Nazimabad, Karachi" src="https://www.google.com/maps?q=The+Lab+School,+D-51+Block+N,+North+Nazimabad,+Karachi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <a class="mapcard" id="mapBox" href="https://maps.app.goo.gl/KWwpNGMzGJ97AuSr8" target="_blank" rel="noopener" aria-label="Open The Lab School location in Google Maps"><span class="pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span><b>The Lab School</b><span>D-51, Block N, North Nazimabad · Tap for directions</span></a>
     </div>
   </div></div>
 </section>
@@ -1145,6 +1145,11 @@ wireForm(document.getElementById('careerForm'),'career',async()=>{const about=v(
   return{name:v('c-name'),phone:v('c-phone'),email:v('c-email'),role:v('c-role'),about:about,_file:document.getElementById('c-cv').files[0]}},
   'Thank you for applying. Our HR team has received your application.');
 
+// live Google Map on the real website; previews that block maps keep the tap-for-directions card
+(function(){const h=location.hostname;if(!/(^|\.)thelabschool\.pk$|netlify\.app$|^localhost$|^127\.0\.0\.1$/.test(h))return;
+ const box=document.getElementById('mapBox');if(!box)return;const d=document.createElement('div');d.className='mapembed';
+ d.innerHTML='<iframe title="Map: The Lab School, D-51 Block N, North Nazimabad, Karachi" src="https://www.google.com/maps?q=The+Lab+School,+D-51+Block+N,+North+Nazimabad,+Karachi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+ box.replaceWith(d)})();
 // router
 const PAGE_META={
  home:['The Lab School (TLS) | Mastery-based Cambridge School, North Nazimabad, Karachi','The Lab School (TLS) is a research-based, mastery-learning school in North Nazimabad, Karachi. Cambridge O Level and A Level pathway from Grade 5, a personal advisor for every student, robotics, and character building. Admissions 2027-28 open.'],
