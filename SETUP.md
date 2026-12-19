@@ -57,3 +57,10 @@ Use the **Status** column (New / Contacted / Done) to track follow-ups.
 - Files up to 8 MB. Spam protection: hidden trap box + max 5 messages per email address per hour.
 - Admin login: 5 wrong tries locks it for 15 minutes. Sessions last 6 hours.
 - Optional Google sign-in: put your OAuth client ID in `CONFIG.GOOGLE_CLIENT_ID` (Code.gs) and `GOOGLE_CLIENT_ID` (index.html).
+
+## Update of 18 Dec 2026 (what to upload)
+- **Website host (thelabschool.pk, Apache):** upload everything in `site/`, including the hidden file `site/.htaccess`, plus `robots.txt` and `sitemap.xml`. `.htaccess` makes the server send UTF-8 (this fixes the garbled `Â·` / `â€“` characters), forces HTTPS and adds security headers.
+- **Netlify:** publish the `site/` folder; `site/_headers` adds the same security headers there.
+- **Apps Script:** paste the new `Code.gs` into the script editor and use Deploy > Manage deployments > Edit > Version: New version (keeps the same /exec URL). The new version adds site-wide form limits and no longer contains a password.
+- **Admin password:** the old starting password was visible in this public repository. Change it on the website (Change password page) or set a new one with `setAdminPassword()` in the editor, then clear `INITIAL_ADMIN_PASSWORD` again.
+- **Search engines:** add thelabschool.pk to Google Search Console and Bing Webmaster Tools and submit `https://thelabschool.pk/sitemap.xml`.
