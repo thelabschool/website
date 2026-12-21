@@ -967,7 +967,7 @@ nav.main a{flex-shrink:0}
     <h2>Apply to TLS</h2>
     <p class="lead" style="margin-bottom:20px">Your application and CV go straight to our HR team.</p>
     <!-- DEVELOPER NOTE: careers form submissions and CVs -> careers@thelabschool.pk -->
-    <form id="careerForm" class="card" data-route="careers@thelabschool.pk">
+    <form id="careerForm" class="card">
       <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="f"><label for="c-name">Full name</label><input id="c-name" required autocomplete="name"></div>
       <div class="f"><label for="c-phone">Contact number</label><input id="c-phone" type="tel" required autocomplete="tel"></div>
@@ -992,11 +992,6 @@ nav.main a{flex-shrink:0}
   </div></div>
 
   <div class="band"><div class="wrap contactgrid">
-    <!-- DEVELOPER NOTE (not shown to visitors): route each subject to its inbox.
-         Admission Query (with birth certificate attachment) -> admissions@thelabschool.pk
-         Feedback / suggestions -> admin@thelabschool.pk
-         Proposals and collaborations -> admin@thelabschool.pk
-         Careers form (with CV) -> careers@thelabschool.pk -->
     <form id="contactForm" class="card">
       <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="f"><label for="k-name">Full name</label><input id="k-name" required autocomplete="name"></div>
@@ -1005,9 +1000,9 @@ nav.main a{flex-shrink:0}
       <div class="f"><label for="k-email">Email address</label><input id="k-email" type="email" required autocomplete="email"></div>
       <div class="f full"><label for="k-subject">Subject</label>
         <select id="k-subject" required>
-          <option value="admission" data-route="admissions@thelabschool.pk">Admission Query</option>
-          <option value="feedback" data-route="admin@thelabschool.pk">Feedback / suggestions</option>
-          <option value="proposal" data-route="admin@thelabschool.pk">Proposals and collaborations</option>
+          <option value="admission">Admission Query</option>
+          <option value="feedback">Feedback / suggestions</option>
+          <option value="proposal">Proposals and collaborations</option>
         </select><small class="route" id="k-route" aria-live="polite"></small></div>
       <fieldset id="childFields"><legend>About the student</legend>
         <div class="f"><label for="k-child">Name of student</label><input id="k-child"></div>
