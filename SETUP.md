@@ -3,7 +3,19 @@
 Your sheet: https://docs.google.com/spreadsheets/d/1OMYkBD1cX4h_r27rdE0dbQBkxDZyAmabdEXiyt82JqE/edit
 
 Use a school Google account (for example admin@thelabschool.pk) for all the steps below.
-Emails to parents and applicants will be sent from this account.
+All website emails are sent **from noreply@thelabschool.pk** (set in `CONFIG.FROM_EMAIL`).
+
+## 0. Let the script send from noreply@thelabschool.pk (once, 5 minutes)
+The noreply@ app password goes **only** into Gmail settings below. Never put it in Code.gs or GitHub (this repository is public).
+1. Sign in to Gmail with the account that owns the Apps Script (the one you deploy with, e.g. admin@thelabschool.pk).
+2. **Settings (gear) > See all settings > Accounts > Send mail as > Add another email address.**
+3. Name: `The Lab School`. Email: `noreply@thelabschool.pk`. Untick **Treat as an alias**. Next.
+4. SMTP server: `smtp.gmail.com`, Port: `587`, Username: `noreply@thelabschool.pk`, Password: the noreply@ **app password** (16 letters, no spaces). Secured connection using **TLS**. Add account.
+5. Gmail emails a confirmation code to noreply@thelabschool.pk. Open that mailbox, click the link (or paste the code). Done.
+6. In Apps Script, pick **testEmail** and click **Run** (allow the new Gmail permission). The log must say `OK: noreply@thelabschool.pk is a Send-mail-as alias`, and a test email arrives from noreply@.
+
+If this step is skipped, the script still works: on Google Workspace it falls back to Google's own no-reply sender, and writes an
+`email-from-missing` line in the Admin Log tab.
 
 ## 1. Paste the backend code (5 minutes)
 1. Open the sheet, then **Extensions > Apps Script**.
@@ -33,15 +45,17 @@ setup() already set the starting password from `CONFIG.INITIAL_ADMIN_PASSWORD`. 
 
 ## 6. Test
 - Send an Admission Query with a birth certificate: a row appears in "Admission Queries", the file in Drive,
-  admissions@ gets an email with the attachment, and the parent gets a thank-you email with a reference number.
+  admission@ gets an email with the attachment, and the parent gets a thank-you email with a reference number.
 - Send a careers application with a CV: row in "Job Applications", email to careers@ with the CV.
 - Admin: tap the Cambridge badge in the footer 6 times, sign in as admin@thelabschool.pk.
   Edit page > change text or click a photo > Save. Visitors see it at once. "Undo last save" works too.
 
 ## What is where
+Every email below is sent from noreply@thelabschool.pk. The visitor also gets a welcome email from noreply@ that names no school inbox.
+
 | Website feature | Saved in | Emailed to |
 |---|---|---|
-| Admission Query (+ birth certificate) | Admission Queries tab + Drive | admissions@thelabschool.pk |
+| Admission Query (+ birth certificate) | Admission Queries tab + Drive | admission@thelabschool.pk |
 | Feedback / Proposals | Feedback & Proposals tab | admin@thelabschool.pk |
 | Careers form (+ CV) | Job Applications tab + Drive | careers@thelabschool.pk |
 | Admin text/photo edits | Site Content tab (+ Content History for undo), photos in Drive | - |
@@ -64,3 +78,10 @@ Use the **Status** column (New / Contacted / Done) to track follow-ups.
 - **Apps Script:** paste the new `Code.gs` into the script editor and use Deploy > Manage deployments > Edit > Version: New version (keeps the same /exec URL). The new version adds site-wide form limits and no longer contains a password.
 - **Admin password:** the old starting password was visible in this public repository. Change it on the website (Change password page) or set a new one with `setAdminPassword()` in the editor, then clear `INITIAL_ADMIN_PASSWORD` again.
 - **Search engines:** add thelabschool.pk to Google Search Console and Bing Webmaster Tools and submit `https://thelabschool.pk/sitemap.xml`.
+
+## Update of 21 Dec 2026 (emails from noreply@)
+- Do **step 0** above once (Gmail "Send mail as" for noreply@thelabschool.pk with its app password).
+- Paste the new `Code.gs`, Run `testEmail`, then Deploy > Manage deployments > Edit > Version: New version > Deploy (same /exec URL).
+- Admission queries now go to **admission@thelabschool.pk**; feedback and proposals to **admin@thelabschool.pk**; careers to careers@. All from noreply@.
+- Visitors get a "Welcome to The Lab School" email from noreply@ with their reference number, and no school email address in it.
+- Upload the new `site/index.html` too: the school inbox addresses were removed from the page source.

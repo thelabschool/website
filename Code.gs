@@ -9,7 +9,8 @@
  * What it does (all from any hosting platform, no server of your own):
  *  - Contact form: Admission Query -> "Admission Queries" tab + birth certificate in Drive
  *                  Feedback / Proposals -> "Feedback & Proposals" tab
- *    Each one is emailed to the right inbox, and the sender gets a thank-you email.
+ *    Each one is emailed to the right inbox, and the sender gets a welcome email.
+ *    All emails are sent from CONFIG.FROM_EMAIL (noreply@thelabschool.pk).
  *  - Careers form -> "Job Applications" tab + CV in Drive, emailed to careers@ with the CV.
  *  - Hidden admin login (username + password, or Google sign-in), lockout after 5 wrong tries,
  *    change password.
@@ -24,12 +25,17 @@ const CONFIG = {
   SCHOOL_NAME: 'The Lab School',
   ADMIN_EMAILS: ['admin@thelabschool.pk'],          // who may edit the site
   ROUTES: {                                         // where each form is emailed
-    admission: 'admissions@thelabschool.pk',
+    admission: 'admission@thelabschool.pk',
     feedback:  'admin@thelabschool.pk',
     proposal:  'admin@thelabschool.pk',
     career:    'careers@thelabschool.pk'
   },
-  SEND_THANK_YOU: true,                             // automatic reply to the person who wrote
+  SEND_THANK_YOU: true,                             // automatic welcome email to the person who wrote
+  // Every email (to the school inboxes and to visitors) is sent from this address.
+  // It must be added as a "Send mail as" address in the Gmail of the account that deploys
+  // this script (see SETUP.md, step 0). Its app password goes ONLY into Gmail settings,
+  // never into this file: this repository is public.
+  FROM_EMAIL: 'noreply@thelabschool.pk',
   GOOGLE_CLIENT_ID: '',                             // optional, for "Sign in with Google"
   MAX_FILE_MB: 8,
   SESSION_HOURS: 6,
@@ -157,8 +163,8 @@ function submitContact_(b) {
     ], []);
   }
   thankYou_(email, name, ref, kind === 'admission'
-    ? 'Thank you for your admission query. Our admissions team will contact you soon.'
-    : 'Thank you for your message. Our team will get back to you soon.');
+    ? 'Thank you for your interest in ' + CONFIG.SCHOOL_NAME + '. We have received your admission query and our admissions team will contact you soon.'
+    : 'Thank you for reaching out to ' + CONFIG.SCHOOL_NAME + '. We have received your message and our team will get back to you soon.');
   return { ok: true, ref: ref };
 }
 
@@ -492,22 +498,72 @@ function mail_(to, subject, replyTo, rows, attachments) {
     rows.map(function (r) {
       return '<tr><td style="background:#f6eef4;font-weight:bold;vertical-align:top">' + esc_(r[0]) +
              '</td><td style="white-space:pre-wrap">' + esc_(r[1] || '-') + '</td></tr>';
-    }).join('') + '</table><p style="color:#888;font-size:12px">Sent from the website form. Also saved in the Google Sheet.</p></div>';
+    }).join('') + '</table><p style="color:#888;font-size:12px">Sent from the website form. Also saved in the Google Sheet. ' +
+    'Press Reply to answer the sender directly.</p></div>';
   try {
-    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, replyTo: replyTo,
-                        name: CONFIG.SCHOOL_NAME + ' Website', attachments: attachments });
+    send_({ to: to, subject: subject, htmlBody: html, replyTo: replyTo,
+            name: CONFIG.SCHOOL_NAME + ' Website', attachments: attachments });
   } catch (e) { log_('email-failed', to, e.message); }    // the row is already saved in the sheet
 }
+/** Welcome email to the visitor. It names no school inbox: it comes from noreply@ only. */
 function thankYou_(email, name, ref, line) {
   if (!CONFIG.SEND_THANK_YOU) return;
+  const site = 'https://thelabschool.pk';
   try {
-    MailApp.sendEmail({
-      to: email, name: CONFIG.SCHOOL_NAME, subject: 'We received your message (' + ref + ')',
-      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">' +
-        '<p>Dear ' + esc_(name) + ',</p><p>' + esc_(line) + '</p><p>Your reference number is <b>' + esc_(ref) +
-        '</b>.</p><p>Regards,<br>' + esc_(CONFIG.SCHOOL_NAME) + '</p></div>'
+    send_({
+      to: email, name: CONFIG.SCHOOL_NAME,
+      subject: 'Welcome to ' + CONFIG.SCHOOL_NAME + ' (ref ' + ref + ')',
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;max-width:560px">' +
+        '<h2 style="color:#5A1347;margin:0 0 12px">Welcome to ' + esc_(CONFIG.SCHOOL_NAME) + '</h2>' +
+        '<p>Dear ' + esc_(name) + ',</p><p>' + esc_(line) + '</p>' +
+        '<p>Your reference number is <b>' + esc_(ref) + '</b>. Please keep it for any follow-up.</p>' +
+        '<p>To learn more about us, visit <a href="' + site + '" style="color:#5A1347">thelabschool.pk</a>.</p>' +
+        '<p>Warm regards,<br>' + esc_(CONFIG.SCHOOL_NAME) + '</p>' +
+        '<p style="color:#888;font-size:12px;border-top:1px solid #eee;padding-top:8px">' +
+        'This is an automated message. Please do not reply to this email.</p></div>'
     });
   } catch (e) { log_('email-failed', email, e.message); }
+}
+/**
+ * Sends one email from CONFIG.FROM_EMAIL.
+ * 1) If that address is a "Send mail as" alias of the deploying account, Gmail sends from it.
+ * 2) Otherwise falls back to Google Workspace's own no-reply sender (noreply@<your domain>),
+ *    and records a warning in the Admin Log so the missing alias is noticed.
+ */
+function send_(o) {
+  const from = String(CONFIG.FROM_EMAIL || '').trim().toLowerCase();
+  if (from && hasAlias_(from)) {
+    const opts = { htmlBody: o.htmlBody, name: o.name, from: from };
+    if (o.replyTo) opts.replyTo = o.replyTo;
+    if (o.attachments && o.attachments.length) opts.attachments = o.attachments;
+    GmailApp.sendEmail(o.to, o.subject, '', opts);
+    return;
+  }
+  if (from) log_('email-from-missing', from, 'Not a Send-mail-as alias of this account; used the Workspace no-reply sender.');
+  const m = { to: o.to, subject: o.subject, htmlBody: o.htmlBody, name: o.name, noReply: true };
+  if (o.replyTo) m.replyTo = o.replyTo;
+  if (o.attachments && o.attachments.length) m.attachments = o.attachments;
+  MailApp.sendEmail(m);
+}
+function hasAlias_(addr) {
+  const c = CacheService.getScriptCache(), k = 'alias_' + addr, hit = c.get(k);
+  if (hit) return hit === '1';
+  let ok = false;
+  try { ok = GmailApp.getAliases().map(function (a) { return a.toLowerCase(); }).indexOf(addr) >= 0; }
+  catch (e) { ok = false; }
+  c.put(k, ok ? '1' : '0', 600);
+  return ok;
+}
+/** Run this from the editor to check the noreply@ sender. It emails the account running it. */
+function testEmail() {
+  const from = String(CONFIG.FROM_EMAIL || '').trim().toLowerCase();
+  CacheService.getScriptCache().remove('alias_' + from);
+  const me = Session.getEffectiveUser().getEmail();
+  Logger.log('Running as ' + me + '. Aliases: ' + GmailApp.getAliases().join(', '));
+  Logger.log(hasAlias_(from) ? 'OK: ' + from + ' is a Send-mail-as alias. Emails will come from it.'
+    : 'NOT SET UP: add ' + from + ' under Gmail Settings > Accounts > Send mail as (see SETUP.md step 0).');
+  send_({ to: me, subject: 'Test email from the website backend', name: CONFIG.SCHOOL_NAME,
+          htmlBody: '<p>If this came from ' + esc_(from) + ', the website emails are set up.</p>' });
 }
 function log_(event, user, detail) {
   try { tab_('log').appendRow([new Date(), event, user, String(detail || '').slice(0, 300)]); } catch (e) {}
