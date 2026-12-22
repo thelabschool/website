@@ -45,7 +45,7 @@ setup() already set the starting password from `CONFIG.INITIAL_ADMIN_PASSWORD`. 
 
 ## 6. Test
 - Send an Admission Query with a birth certificate: a row appears in "Admission Queries", the file in Drive,
-  admission@ gets an email with the attachment, and the parent gets a thank-you email with a reference number.
+  admissions@ gets an email with the attachment, and the parent gets a thank-you email with a reference number.
 - Send a careers application with a CV: row in "Job Applications", email to careers@ with the CV.
 - Admin: tap the Cambridge badge in the footer 6 times, sign in as admin@thelabschool.pk.
   Edit page > change text or click a photo > Save. Visitors see it at once. "Undo last save" works too.
@@ -55,7 +55,7 @@ Every email below is sent from noreply@thelabschool.pk. The visitor also gets a 
 
 | Website feature | Saved in | Emailed to |
 |---|---|---|
-| Admission Query (+ birth certificate) | Admission Queries tab + Drive | admission@thelabschool.pk |
+| Admission Query (+ birth certificate) | Admission Queries tab + Drive | admissions@thelabschool.pk |
 | Feedback / Proposals | Feedback & Proposals tab | admin@thelabschool.pk |
 | Careers form (+ CV) | Job Applications tab + Drive | careers@thelabschool.pk |
 | Admin text/photo edits | Site Content tab (+ Content History for undo), photos in Drive | - |
@@ -82,6 +82,6 @@ Use the **Status** column (New / Contacted / Done) to track follow-ups.
 ## Update of 21 Dec 2026 (emails from noreply@)
 - Do **step 0** above once (Gmail "Send mail as" for noreply@thelabschool.pk with its app password).
 - Paste the new `Code.gs`, Run `testEmail`, then Deploy > Manage deployments > Edit > Version: New version > Deploy (same /exec URL).
-- Admission queries now go to **admission@thelabschool.pk**; feedback and proposals to **admin@thelabschool.pk**; careers to careers@. All from noreply@.
+- Admission queries now go to **admissions@thelabschool.pk**; feedback and proposals to **admin@thelabschool.pk**; careers to careers@. All from noreply@.
 - Visitors get a "Welcome to The Lab School" email from noreply@ with their reference number, and no school email address in it.
 - Upload the new `site/index.html` too: the school inbox addresses were removed from the page source.
