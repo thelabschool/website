@@ -25,7 +25,7 @@ const CONFIG = {
   SCHOOL_NAME: 'The Lab School',
   ADMIN_EMAILS: ['admin@thelabschool.pk'],          // who may edit the site
   ROUTES: {                                         // where each form is emailed
-    admission: 'admission@thelabschool.pk',
+    admission: 'admissions@thelabschool.pk',
     feedback:  'admin@thelabschool.pk',
     proposal:  'admin@thelabschool.pk',
     career:    'careers@thelabschool.pk'
