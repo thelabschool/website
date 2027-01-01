@@ -98,7 +98,7 @@ function doGet(e) {
   const a = (e && e.parameter && e.parameter.action) || '';
   try {
     if (a === 'content') return json_(Object.assign({ ok: true }, readContent_()));
-    if (a === 'status') return json_({ ok: true, version: '2027-01-01',
+    if (a === 'status') return json_({ ok: true, version: '2027-01-01b',
       passwordSet: !!PropertiesService.getScriptProperties().getProperty('ADMIN_PW'),
       adminUser: CONFIG.ADMIN_EMAILS[0] });
     return json_({ ok: true, service: CONFIG.SCHOOL_NAME + ' website API' });
@@ -168,18 +168,29 @@ function submitContact_(b) {
   return { ok: true, ref: ref };
 }
 
-/** Category names used before Jan 2027 (pages still open in a browser may send them). */
+/** Role names the form sent before departments were added (pages still open in a browser may send them). */
 const OLD_ROLES = {
-  'Administration': 'Admin', 'Mathematics Faculty': 'Maths', 'English Faculty': 'English',
-  'Urdu Faculty': 'Urdu', 'Science Faculty': 'Science', 'STEM Faculty': 'STEM'
+  'English': 'Faculty - English', 'English Faculty': 'Faculty - English',
+  'Urdu': 'Faculty - Urdu', 'Urdu Faculty': 'Faculty - Urdu',
+  'Maths': 'Faculty - Mathematics', 'Mathematics Faculty': 'Faculty - Mathematics',
+  'Science': 'Faculty - Science', 'Science Faculty': 'Faculty - Science',
+  'STEM': 'Faculty - STEM', 'STEM Faculty': 'Faculty - STEM', 'Sports': 'Faculty - Sports',
+  'Teacher Assistant': 'Faculty - Teacher Assistant', 'Advisor': 'Faculty - Advisor',
+  'Principal': 'Management - Principal', 'Coordinator': 'Management - Coordinator',
+  'Management': 'Management - School Management',
+  'Admin': 'Admin - Office Administration', 'Administration': 'Admin - Office Administration',
+  'Accounts': 'Admin - Accounts', 'Human Resources': 'Admin - Human Resources',
+  'Tech Support': 'Admin - IT Assistant', 'Lab Assistant': 'Admin - Lab Assistant',
+  'Librarian': 'Admin - Librarian', 'Internee': 'Internship - Internee'
 };
 
-/** The category picked on the form goes in the "Applying for" column and in the email subject:
- *  "Job Application - Maths - Name (JOB-...)", so careers@ can be searched by subject:"Job Application - Maths". */
+/** The form sends "Department - Role", e.g. "Faculty - Mathematics" or "Admin - Procurement".
+ *  It goes in the "Applying for" column and in the email subject:
+ *  "Job Application - Faculty - Mathematics - Name". The JOB-... reference is inside the email only. */
 function submitCareer_(b) {
   spamCheck_(b);
   const name = req_(b.name, 'full name', 120), phone = req_(b.phone, 'contact number', 40);
-  const email = reqEmail_(b.email), picked = req_(b.role, 'category', 80), role = OLD_ROLES[picked] || picked;
+  const email = reqEmail_(b.email), picked = req_(b.role, 'role', 80), role = OLD_ROLES[picked] || picked;
   const about = req_(b.about, 'about yourself', 5000);
   if (about.length < 100) throw err_(400, 'Please write at least 100 characters about yourself.');
   const ref = ref_('JOB');
@@ -190,16 +201,17 @@ function submitCareer_(b) {
     cvUrl = f.getUrl(); attach = [f.getBlob()];
   }
   append_('career', [new Date(), ref, name, phone, email, role, about, cvUrl, 'New']);
-  mail_(CONFIG.ROUTES.career, 'Job Application - ' + role + ' - ' + name + ' (' + ref + ')', email, [
-    ['Name', name], ['Phone', phone], ['Email', email], ['Applying for', role], ['About', about],
+  mail_(CONFIG.ROUTES.career, 'Job Application - ' + role + ' - ' + name, email, [
+    ['Reference', ref], ['Name', name], ['Phone', phone], ['Email', email], ['Applying for', role], ['About', about],
     ['CV', cvUrl ? 'Attached (also saved in Drive)' : 'Not attached']
   ], attach);
-  thankYouCareer_(email, name, ref);
+  thankYouCareer_(email, name, ref, role);
   return { ok: true, ref: ref };
 }
-function thankYouCareer_(email, name, ref) {
+function thankYouCareer_(email, name, ref, role) {
   thankYou_(email, name, ref, 'Thank you for applying to ' + CONFIG.SCHOOL_NAME +
-    '. Our HR team reviews every application and will contact you if your profile matches an opening.');
+    '. Our HR team reviews every application and will contact you if your profile matches an opening.',
+    'Job Application - ' + role + ' - ' + CONFIG.SCHOOL_NAME);
 }
 
 /* ===================== ADMIN LOGIN ===================== */
@@ -514,13 +526,13 @@ function mail_(to, subject, replyTo, rows, attachments) {
   } catch (e) { log_('email-failed', to, e.message); }    // the row is already saved in the sheet
 }
 /** Welcome email to the visitor. It names no school inbox: it comes from noreply@ only. */
-function thankYou_(email, name, ref, line) {
+function thankYou_(email, name, ref, line, subject) {
   if (!CONFIG.SEND_THANK_YOU) return;
   const site = 'https://thelabschool.pk';
   try {
     send_({
       to: email, name: CONFIG.SCHOOL_NAME,
-      subject: 'Welcome to ' + CONFIG.SCHOOL_NAME + ' (ref ' + ref + ')',
+      subject: subject || 'Welcome to ' + CONFIG.SCHOOL_NAME + ' (ref ' + ref + ')',
       htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;max-width:560px">' +
         '<h2 style="color:#5A1347;margin:0 0 12px">Welcome to ' + esc_(CONFIG.SCHOOL_NAME) + '</h2>' +
         '<p>Dear ' + esc_(name) + ',</p><p>' + esc_(line) + '</p>' +

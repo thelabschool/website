@@ -86,8 +86,9 @@ Use the **Status** column (New / Contacted / Done) to track follow-ups.
 - Visitors get a "Welcome to The Lab School" email from noreply@ with their reference number, and no school email address in it.
 - Upload the new `site/index.html` too: the school inbox addresses were removed from the page source.
 
-## Update of 1 Jan 2027 (job applications by category)
-- The careers form asks for a category (English, Urdu, Maths, Science, STEM, Sports, Principal, Coordinator, Management, Admin, Accounts and others).
-- Email subject to careers@: `Job Application - Maths - Name (JOB-...)`. In Gmail, search `subject:"Job Application - Maths"` to see every Maths applicant.
+## Update of 1 Jan 2027 (job applications by department and role)
+- The careers form asks for a role under a department: Faculty, Management, Admin or Internship.
+- Email subject to careers@: `Job Application - Faculty - Mathematics - Name`. In Gmail, search `subject:"Job Application - Faculty - Mathematics"`, or `subject:"Job Application - Admin"` for a whole department.
 - In the sheet, filter the "Applying for" column of the Job Applications tab.
-- Paste the new `Code.gs`, then Deploy > Manage deployments > Edit > Version: New version > Deploy (same /exec URL). `?action=status` then shows version `2027-01-01`.
+- To add a role, add an `<option>` in `site/index.html` (`c-role`) with the value `Department - Role`. Code.gs needs no change.
+- Paste the new `Code.gs`, then Deploy > Manage deployments > Edit > Version: New version > Deploy (same /exec URL). `?action=status` then shows version `2027-01-01b`.
