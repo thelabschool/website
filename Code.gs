@@ -98,7 +98,7 @@ function doGet(e) {
   const a = (e && e.parameter && e.parameter.action) || '';
   try {
     if (a === 'content') return json_(Object.assign({ ok: true }, readContent_()));
-    if (a === 'status') return json_({ ok: true, version: '2026-12-18',
+    if (a === 'status') return json_({ ok: true, version: '2027-01-01',
       passwordSet: !!PropertiesService.getScriptProperties().getProperty('ADMIN_PW'),
       adminUser: CONFIG.ADMIN_EMAILS[0] });
     return json_({ ok: true, service: CONFIG.SCHOOL_NAME + ' website API' });
@@ -168,10 +168,18 @@ function submitContact_(b) {
   return { ok: true, ref: ref };
 }
 
+/** Category names used before Jan 2027 (pages still open in a browser may send them). */
+const OLD_ROLES = {
+  'Administration': 'Admin', 'Mathematics Faculty': 'Maths', 'English Faculty': 'English',
+  'Urdu Faculty': 'Urdu', 'Science Faculty': 'Science', 'STEM Faculty': 'STEM'
+};
+
+/** The category picked on the form goes in the "Applying for" column and in the email subject:
+ *  "Job Application - Maths - Name (JOB-...)", so careers@ can be searched by subject:"Job Application - Maths". */
 function submitCareer_(b) {
   spamCheck_(b);
   const name = req_(b.name, 'full name', 120), phone = req_(b.phone, 'contact number', 40);
-  const email = reqEmail_(b.email), role = req_(b.role, 'role', 80);
+  const email = reqEmail_(b.email), picked = req_(b.role, 'category', 80), role = OLD_ROLES[picked] || picked;
   const about = req_(b.about, 'about yourself', 5000);
   if (about.length < 100) throw err_(400, 'Please write at least 100 characters about yourself.');
   const ref = ref_('JOB');
@@ -182,7 +190,7 @@ function submitCareer_(b) {
     cvUrl = f.getUrl(); attach = [f.getBlob()];
   }
   append_('career', [new Date(), ref, name, phone, email, role, about, cvUrl, 'New']);
-  mail_(CONFIG.ROUTES.career, 'Job application ' + ref + ': ' + name + ' (' + role + ')', email, [
+  mail_(CONFIG.ROUTES.career, 'Job Application - ' + role + ' - ' + name + ' (' + ref + ')', email, [
     ['Name', name], ['Phone', phone], ['Email', email], ['Applying for', role], ['About', about],
     ['CV', cvUrl ? 'Attached (also saved in Drive)' : 'Not attached']
   ], attach);
