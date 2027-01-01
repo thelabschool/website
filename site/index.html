@@ -191,6 +191,10 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.full{grid-column:1/-1}
 label{font-weight:700;font-size:15px}
+/* red star on every field the form will not send without; follows the "required" attribute */
+.f:has(>:required)>label::after{content:" *";content:" *" / "";color:#c62828}
+.reqnote{grid-column:1/-1;font-size:14.5px}
+.reqnote b{color:#c62828}
 input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--sky) 40%,transparent);border-color:var(--sky)}
 textarea{min-height:120px;resize:vertical}
@@ -993,11 +997,12 @@ nav.main a{flex-shrink:0}
     <!-- DEVELOPER NOTE: careers form submissions and CVs -> careers@thelabschool.pk -->
     <form id="careerForm" class="card">
       <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <small class="reqnote">Fields marked <b>*</b> are required.</small>
       <div class="f"><label for="c-name">Full name</label><input id="c-name" required autocomplete="name"></div>
       <div class="f"><label for="c-phone">Contact number</label><input id="c-phone" type="tel" required autocomplete="tel"></div>
       <div class="f"><label for="c-email">Email address</label><input id="c-email" type="email" required autocomplete="email"></div>
       <div class="f"><label for="c-role">I am applying for</label><select id="c-role" required><option value="">Choose a department and role</option><optgroup label="Faculty"><option value="Faculty - English">English</option><option value="Faculty - Urdu">Urdu</option><option value="Faculty - Mathematics">Mathematics</option><option value="Faculty - Science">Science</option><option value="Faculty - STEM">STEM</option><option value="Faculty - Sports">Sports</option><option value="Faculty - Teacher Assistant">Teacher Assistant</option><option value="Faculty - Advisor">Advisor</option></optgroup><optgroup label="Management"><option value="Management - Principal">Principal</option><option value="Management - Coordinator">Coordinator</option><option value="Management - School Management">School Management</option></optgroup><optgroup label="Admin"><option value="Admin - Office Administration">Office Administration</option><option value="Admin - Accounts">Accounts</option><option value="Admin - Human Resources">Human Resources</option><option value="Admin - IT Assistant">IT Assistant</option><option value="Admin - Procurement">Procurement</option><option value="Admin - Lab Assistant">Lab Assistant</option><option value="Admin - Librarian">Librarian</option></optgroup><optgroup label="Internship"><option value="Internship - Internee">Internee</option></optgroup></select></div>
-      <div class="f full"><label for="c-cv">Upload your CV (PDF or Word)</label><input id="c-cv" type="file" accept=".pdf,.doc,.docx"></div>
+      <div class="f full"><label for="c-cv">Upload your CV (PDF or Word)</label><input id="c-cv" type="file" required accept=".pdf,.doc,.docx"></div>
       <div class="f full"><label for="c-about">Tell us about yourself and why you want to join TLS</label><textarea id="c-about" required minlength="100" placeholder="At least 100 characters"></textarea><small class="count" id="c-count">0 / 100 characters minimum</small></div>
       <div class="f full"><small class="route">Your application and CV will be emailed to our HR team.</small><button class="btn plum" type="submit" style="align-self:flex-start">Submit application</button></div>
     </form>
@@ -1018,6 +1023,7 @@ nav.main a{flex-shrink:0}
   <div class="band"><div class="wrap contactgrid">
     <form id="contactForm" class="card">
       <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <small class="reqnote">Fields marked <b>*</b> are required.</small>
       <div class="f"><label for="k-name">Full name</label><input id="k-name" required autocomplete="name"></div>
       <div class="f"><label for="k-occ">Occupation (optional)</label><input id="k-occ"></div>
       <div class="f"><label for="k-phone">Contact number</label><input id="k-phone" type="tel" required autocomplete="tel"></div>
@@ -1138,7 +1144,7 @@ document.getElementById('faq').innerHTML=faq.map((q,i)=>`<details${i===0?' open'
 // forms
 const subj=document.getElementById('k-subject'),child=document.getElementById('childFields'),bc=document.getElementById('bcField');
 const ROUTE_NAME={admission:'our Admissions team',feedback:'the School Administration',proposal:'the School Administration'};
-const syncSubj=()=>{child.hidden=subj.value!=='admission';bc.hidden=subj.value!=='admission';const r=document.getElementById('k-route');if(r)r.textContent='Your message will be emailed to '+(ROUTE_NAME[subj.value]||'our team')+'.'};
+const syncSubj=()=>{child.hidden=subj.value!=='admission';bc.hidden=subj.value!=='admission';document.getElementById('k-msg').required=subj.value!=='admission';const r=document.getElementById('k-route');if(r)r.textContent='Your message will be emailed to '+(ROUTE_NAME[subj.value]||'our team')+'.'};
 subj.addEventListener('change',syncSubj);
 const MAXMB=8;
 function wireForm(form,action,collect,okMsg){form.addEventListener('submit',async e=>{e.preventDefault();
