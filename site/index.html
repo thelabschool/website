@@ -405,6 +405,14 @@ html.adm-ph .ph,html.adm-ph [data-todo]{outline:3px solid var(--coral);outline-o
 .adminbar button[hidden]{display:none}
 #admMsg{font-weight:600;color:var(--plum)}
 @media(max-width:700px){.adminbar{font-size:13px;padding:6px 16px}.adminbar .who2{display:none}.adminbar .in{gap:6px 8px}.adminbar button{padding:4px 10px;font-size:12.5px}}
+/* Life header: rotating photos */
+.pagehead .phslides img{position:absolute;inset:0;object-position:50% 0;opacity:0;visibility:hidden;animation:none;transition:opacity 1s ease,visibility 0s 1s}
+.pagehead .phslides img.on{opacity:1;visibility:visible;animation:kb 7s ease-out both;transition:opacity 1s ease}
+.phdots{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;background:rgba(255,255,255,.88);border-radius:999px;padding:0 6px}
+.phdots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--plumhead)}
+.phdots .dot::before{content:"";width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--plum) 35%,#fff);transition:.25s}
+.phdots .dot[aria-current=true]::before{width:20px;border-radius:999px;background:var(--plum)}
+.phdots button:focus-visible{outline:2px solid var(--plum);outline-offset:-2px;border-radius:999px}
 html.editing [data-ek]{outline:1px dashed rgba(138,35,119,.45);outline-offset:3px;cursor:text;border-radius:3px}
 html.editing [data-ek]:hover,html.editing [data-ek]:focus{outline:2px solid var(--plum);background:rgba(235,189,39,.14)}
 html.editing img[data-ik]{cursor:pointer;outline:3px dashed var(--gold);outline-offset:-3px}
@@ -836,7 +844,13 @@ nav.main a{flex-shrink:0}
     <h1>Spaces to build, play, read and grow</h1>
     <p class="lead">From the maker space to the futsal court, every space supports how our students learn.</p>
     </div>
-    <figure class="phfig"><img src="img/tugofwar.jpg" alt="TLS students in a tug of war at sports day"></figure>
+    <figure class="phfig phslides" id="lifeSlides">
+      <img class="on" src="img/life-trophy.jpg" alt="TLS students lifting the relay race trophy at the sports gala">
+      <img src="img/life-robot.jpg" alt="A TLS student building and coding a robot" style="object-position:50% 5%" loading="lazy">
+      <img src="img/life-longjump.jpg" alt="A TLS student in mid-air during the long jump" style="object-position:50% 18%" loading="lazy">
+      <img src="img/life-microscope.jpg" alt="TLS students using a microscope in the science lab" loading="lazy">
+      <div class="phdots" role="group" aria-label="Header photos"></div>
+    </figure>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -1203,6 +1217,22 @@ addEventListener('hashchange',route);route();
    el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
  }
  addEventListener('hashchange',()=>setTimeout(arm,30));setTimeout(arm,30);
+})();
+
+/* Life header: rotate the photos every 5 seconds; dots and a pause button; still when reduced motion is on or an admin is editing */
+(function(){
+ const fig=document.getElementById('lifeSlides');if(!fig)return;
+ const page=fig.closest('.page'),imgs=[...fig.querySelectorAll('img')],bar=fig.querySelector('.phdots');
+ let i=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=Date.now();
+ const dots=imgs.map((im,n)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.setAttribute('aria-label','Show photo '+(n+1)+' of '+imgs.length);b.onclick=()=>show(n);bar.append(b);return b});
+ const pp=document.createElement('button');pp.type='button';bar.append(pp);
+ function label(){pp.setAttribute('aria-label',paused?'Play photos':'Pause photos');
+  pp.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="'+(paused?'M2 1l9 5-9 5z':'M2 1h3v10H2zM7 1h3v10H7z')+'"/></svg>'}
+ function show(n){i=n;last=Date.now();imgs.forEach((m,k)=>m.classList.toggle('on',k===n));dots.forEach((d,k)=>d.setAttribute('aria-current',k===n))}
+ pp.onclick=()=>{paused=!paused;last=Date.now();label()};
+ label();show(0);
+ setInterval(()=>{if(page.hidden||document.hidden||document.documentElement.classList.contains('editing')){last=Date.now();return}
+  const nx=(i+1)%imgs.length;if(!paused&&Date.now()-last>=5000&&imgs[nx].complete)show(nx)},500);
 })();
 
 /* v9: mastery meter + steps animation, careers character counter */
