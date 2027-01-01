@@ -85,3 +85,9 @@ Use the **Status** column (New / Contacted / Done) to track follow-ups.
 - Admission queries now go to **admissions@thelabschool.pk**; feedback and proposals to **admin@thelabschool.pk**; careers to careers@. All from noreply@.
 - Visitors get a "Welcome to The Lab School" email from noreply@ with their reference number, and no school email address in it.
 - Upload the new `site/index.html` too: the school inbox addresses were removed from the page source.
+
+## Update of 1 Jan 2027 (job applications by category)
+- The careers form asks for a category (English, Urdu, Maths, Science, STEM, Sports, Principal, Coordinator, Management, Admin, Accounts and others).
+- Email subject to careers@: `Job Application - Maths - Name (JOB-...)`. In Gmail, search `subject:"Job Application - Maths"` to see every Maths applicant.
+- In the sheet, filter the "Applying for" column of the Job Applications tab.
+- Paste the new `Code.gs`, then Deploy > Manage deployments > Edit > Version: New version > Deploy (same /exec URL). `?action=status` then shows version `2027-01-01`.
